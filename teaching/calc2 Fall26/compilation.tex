@@ -1409,4 +1409,154 @@ series satisfies the inequality
 
 
 
+
+
+\newpage
+\section*{\centering Week 12 (11/30-12/4)}
+
+
+\begin{defn}[Linear ODE]
+    An ordinary differential equation (ODE) is an equation involving a single variable function $u(x)$ and its derivatives $u', u''$, etc. Moreover, 
+    an ODE is linear if it is \textbf{linear} in the unknown function $u(x)$ and its derivatives $u', u''$, etc.
+\end{defn}
+
+\begin{defn}[separable ODE]
+    The following first-order ODE
+    \begin{equation*}
+        \frac{dy}{dx}=f(x,y)
+    \end{equation*}
+    is called \textbf{separable} if $f$ can be written as 
+    \begin{equation*}
+        \frac{dy}{dx}=g(x)h(y)
+    \end{equation*}
+\end{defn}
+How to solve a separable equation: organize all terms involing $y$ on one side and all terms involving $x$ on the other side, then integrate both sides and solve for $y$ (with some constant $C$). Moreover if $h(y)=0$ for some $y$, then also check for those solutions.
+
+
+\begin{defn}[integrating factor]
+    If you can write an ODE in the form 
+    \begin{equation*}
+        \frac{dy}{dx}+P(x)y=Q(x)
+    \end{equation*}
+    then 
+    \begin{equation*}
+        \mu(x)=e^{\int P(x)dx}
+    \end{equation*}
+    is called the \textbf{integrating factor}, and the solution to the above equation includes 
+    \begin{equation*}
+        y(x)=\frac{1}{\mu(x)}\left[\int\mu(x)Q(x)dx+C\right]
+    \end{equation*}
+\end{defn}
+
+
+\begin{prob}
+    Solve the following ODE:
+    \begin{equation*}
+        \frac{dy}{dx}=2x(1+y^2)
+    \end{equation*}
+\end{prob}
+\begin{proof}
+    Separation of variables.
+    \begin{align*}
+        \frac{dy}{1+y^2}=2xdx\Rightarrow \arctan y=x^2+C
+    \end{align*}
+    so 
+    \begin{equation*}
+        y=\tan(x^2+C)
+    \end{equation*}
+    There are no constant solutions as $1+y^2\neq 0$ for all $y$.
+\end{proof}
+
+
+
+\begin{prob}
+    Solve the following ODE:
+    \begin{equation*}
+        \frac{dy}{dx}=xe^{-y}
+    \end{equation*}
+\end{prob}
+\begin{proof}
+    Separation of variables.
+    \begin{equation*}
+        e^ydy=xdx\Rightarrow e^y=\frac{x^2}{2}+C
+    \end{equation*}
+    This gives 
+    \begin{equation*}
+        y=\ln\left(\frac{x^2}{2}+C\right)
+    \end{equation*}
+    where we require $x^2/2+C>0$.
+    There are no constant solutions.
+\end{proof}
+
+
+
+
+
+
+\begin{prob}
+    Solve the following ODE:
+    \begin{equation*}
+        \frac{dy}{dx}+2y=6
+    \end{equation*}
+\end{prob}
+\begin{proof}
+    Integrating factor. 
+    \begin{equation*}
+        \mu(x)=e^{\int 2dx}=e^{2x}
+    \end{equation*}
+    Multiply the equation by $e^{2x}$ 
+    \begin{equation*}
+        e^{2x}y'+2e^{2x}y=6e^{2x}
+    \end{equation*}
+    where the LHS can be rewritten such that
+    \begin{equation*}
+        \frac{d}{dx}\left(e^{2x}y\right)=6e^{2x}
+    \end{equation*}
+    Integrating, we get 
+    \begin{equation*}
+        e^{2x}y=3e^{2x}+C
+    \end{equation*}
+    This gives $y=3+Ce^{-2x}$.
+\end{proof}
+
+
+
+
+
+
+\begin{prob}
+    Solve the following ODE:
+    \begin{equation*}
+        x\frac{dy}{dx}+2y=x^2
+    \end{equation*}
+\end{prob}
+\begin{proof}
+    Integrating factor.
+    We first rewrite the equation:
+    \begin{equation*}
+        y'+\frac{2y}{x}=x
+    \end{equation*}
+    Then 
+    \begin{equation*}
+        \mu(x)=e^{\int 2/xdx}=x^2
+    \end{equation*}
+    Multiply both sides by $x^2$, we get 
+    \begin{equation*}
+        x^2y'+2xy=x^3
+    \end{equation*}
+    Rewriting and integrating both sides, we get 
+    \begin{equation*}
+        \frac{d}{dx}\left(x^2y\right)=x^3\Rightarrow x^2y=\frac{x^4}{4}+C
+    \end{equation*}
+    Thus 
+    \begin{equation*}
+        y=\frac{x^2}{4}+\frac{C}{x^2}
+    \end{equation*}
+\end{proof}
+
+
+
+
+
+
 \end{document}
