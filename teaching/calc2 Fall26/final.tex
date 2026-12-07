@@ -702,6 +702,21 @@ then either both series converge or both diverge.
         \sum_{n=1}^\infty\frac{1}{n^n}
     \end{equation*}
 \end{prob}
+\begin{sol}
+    For all $n$, 
+\begin{equation*}
+    \frac{1}{n^n}\leq\frac{1}{2^{n-1}}
+\end{equation*}
+Because 
+\begin{equation*}
+    \sum_{n=1}^\infty\frac{1}{2^{n-1}}
+\end{equation*}
+converges by the geometric series test, 
+\begin{equation*}
+    \sum_{n=1}^\infty\frac{1}{n^n}
+\end{equation*}
+must converge as well.
+\end{sol}
 
 
 
@@ -711,6 +726,14 @@ then either both series converge or both diverge.
         \sum_{n=1}^\infty\frac{2}{\sqrt{n}+2}
     \end{equation*}
 \end{prob}
+\begin{sol}
+    Since 
+    \begin{equation*}
+        \frac{2}{\sqrt{n}+2}\geq\frac{2}{n+2}\geq \frac{2}{2n}
+    \end{equation*}
+    We know since $\sum_{n=1}^\infty\frac{1}{n}$
+    diverges, $\sum_{n=1}^\infty \frac{2}{\sqrt{n}+2}$ must diverge as well.
+\end{sol}
 
 
 \begin{prob}
@@ -719,7 +742,21 @@ then either both series converge or both diverge.
         \sum_{n=1}^\infty\frac{n!}{n^n}
     \end{equation*}
 \end{prob}
-
+\begin{sol}
+    We have 
+    \begin{equation*}
+        \frac{n!}{n^n}=\frac{1}{n}\cdot\frac{2}{n}\cdot\dots\cdot\frac{n}{n}
+    \end{equation*}
+    We have 
+    \begin{equation*}
+        \frac{k}{n}\leq 1, k=3,4, \dots, n
+    \end{equation*}
+    Thus 
+    \begin{equation*}
+        \frac{n!}{n^n}\leq\frac{2}{n^2}
+    \end{equation*}
+    because the latter converges, our series $ \sum_{n=1}^\infty\frac{n!}{n^n}$ must converge as well.
+\end{sol}
 
 
 
@@ -754,6 +791,14 @@ then either both series converge or both diverge.
         \sum_{n=1}^\infty\frac{(-2)^n}{n^n}
     \end{equation*}
 \end{prob}
+\begin{sol}
+    Using the root test,
+    \begin{equation*}
+        \lim_{n\to\infty}a_n^\frac{1}{n}=\lim_{n\to\infty}\frac{-2}{n}=0
+    \end{equation*}
+    so the series converges absolutely.
+\end{sol}
+
 
 \begin{prob}
     Determine whether the following series converges.
@@ -761,6 +806,15 @@ then either both series converge or both diverge.
         \sum_{n=2}^\infty\left(\frac{n}{\ln n}\right)^n
     \end{equation*}
 \end{prob}
+\begin{sol}
+    We see 
+    \begin{equation*}
+        \lim_{n\to\infty}a_n^\frac{1}{n}=\lim_{n\to\infty}\frac{n}{\ln n}=\infty
+    \end{equation*}
+    so the series does not converge.
+\end{sol}
+
+
 
 
 
@@ -770,8 +824,13 @@ then either both series converge or both diverge.
         \sum_{n=1}^\infty \frac{n 5^{2n}}{10^{n+1}}
     \end{equation*}
 \end{prob}
-
-
+\begin{sol}
+    We have 
+    \begin{equation*}
+        \lim_{n\to\infty}a_n^\frac{1}{n}=\lim_{n\to\infty}\frac{n^\frac{1}{n}25}{10^\frac{1}{n}10}=\frac{5}{2}
+    \end{equation*}
+    so the series diverges.
+\end{sol}
 
 
 
@@ -804,12 +863,21 @@ then either both series converge or both diverge.
 \end{prop}
 
 
+
+
 \begin{prob}
     Determine whether the following series converges.
     \begin{equation*}
         \sum_{n=1}^\infty\frac{n!}{n^n}
     \end{equation*}
 \end{prob}
+\begin{sol}
+    Using the ratio test,
+    \begin{equation*}
+        \frac{a_{n+1}}{a_n}=\frac{n^n}{(n+1)^n}=\left(1+\frac{1}{n}\right)^{-n}
+    \end{equation*}
+    when we take the limit $n\to\infty$, the RHS goes to $1/e$, which means the series converges.
+\end{sol}
 
 
 
@@ -819,6 +887,12 @@ then either both series converge or both diverge.
         \sum_{n=1}^\infty\frac{(-2)^n}{n^2}
     \end{equation*}
 \end{prob}
+\begin{sol}
+    \begin{equation*}
+        \lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|=\lim_{n\to\infty}2\left(\frac{n}{n+1}\right)^2=2>1
+    \end{equation*}
+    so the series does not converge.
+\end{sol}
 
 
 
@@ -860,6 +934,13 @@ is convergent if $p>1$ and divergent if $p\leq 1$.
         \sum_{n=1}^\infty ne^{-n^2}
     \end{equation*}
 \end{prob}
+\begin{sol}
+    Let $f(x)=xe^{-x^2}$, where $f$ is continuous and positive, 
+    \begin{equation*}
+        \int_1^\infty f(x)dx=\lim_{a\to\infty}\int_1^a xe^{-x^2}dx=\lim_{a\to\infty}-\frac{1}{2}e^{-x^2}\bigg\vert_1^a=\frac{1}{2e}<\infty
+    \end{equation*}
+    so the series converges.
+\end{sol}
 
 
 \begin{prob}
@@ -868,14 +949,17 @@ is convergent if $p>1$ and divergent if $p\leq 1$.
         \sum_{n=1}^\infty \frac{n}{n^4+1}
     \end{equation*}
 \end{prob}
-
-
-\begin{prob}
-    Use integral test to determine whether the following series converges.
+\begin{sol}
+    Let $f=\frac{x}{x^4+1}$, we see $f$ is continuous and positive on $[1,\infty)$, thus we are evaluating
     \begin{equation*}
-        \sum_{n=1}^\infty n^2e^{-n^3}
+        \int_1^\infty\frac{x}{x^4+1}dx
     \end{equation*}
-\end{prob}
+    Let $u=x^2$, then $du=2xdx$, hence 
+    \begin{equation*}
+        \int_1^\infty\frac{x}{x^4+1}dx=\frac{1}{2}\int_1^\infty\frac{1}{1+u^2}du=\frac{1}{2}\arctan u\bigg\vert_1^\infty=\frac{\pi}{8}<\infty
+    \end{equation*}
+    hence the series converges.
+\end{sol}
 
 
 \section{Alternating series test}
@@ -904,6 +988,13 @@ then the series is convergent.
         \sum_{n=1}^\infty(-1)^{n+1}ne^{-n}
     \end{equation*}
 \end{prob}
+\begin{sol}
+    Let $b_n=ne^{-n}$, then we know $\lim_{n\to\infty}b_n=0$, and 
+    \begin{equation*}
+        \frac{b_{n+1}}{b_n}=\frac{n+1}{ne}\leq\frac{2}{e}<1
+    \end{equation*}
+    hence converges by alternating series test.
+\end{sol}
 
 
 
@@ -913,6 +1004,13 @@ then the series is convergent.
         \sum_{n=1}^\infty (-1)^n\frac{n^n}{n!}
     \end{equation*}
 \end{prob}
+\begin{sol}
+    Since $n!\leq n^n$, we see 
+    \begin{equation*}
+        \lim_{n\to\infty}\left|(-1)^n\frac{n^n}{n!}\right|\geq1\neq 0
+    \end{equation*}
+    hence the series diverges.
+\end{sol}
 
 
 
@@ -923,33 +1021,234 @@ then the series is convergent.
         \sum_{n=1}^\infty(-1)^n\left(\sqrt{n+1}-\sqrt{n}\right)
     \end{equation*}
 \end{prob}
-
-
-
-
-
+\begin{sol}
+    Let $b_n=\sqrt{n+1}-\sqrt{n}$, then 
+    \begin{equation*}
+        b_n=\frac{1}{\sqrt{n+1}+\sqrt{n}}
+    \end{equation*}
+    which tends to $0$ and is decreasing. Hence the series converges by alternating series test.
+\end{sol}
 
 \chapter{Taylor series}
-\section{Representation of power series}
+
+\section{Representation of functions as power series}
+
+\begin{prop}
+    If the power series $\sum_nc_n(x-a)^n$ has radius of convergence $R>0$, then the function $f$ defined by
+    \[f(x)=c_0+c_1(x-a)+c_2(x-a)^2+\cdots=\sum_{n=0}^\infty c_n(x-a)^n\]
+    is differentiable (and therefore continuous) on the interval $(a-R,a+R)$, and
+    \begin{enumerate}
+        \item $\displaystyle f'(x)=c_1+2c_2(x-a)+3c_3(x-a)^2+\cdots=\sum_{n=1}^\infty nc_n(x-a)^{n-1}$,
+        \item $\displaystyle\int f(x)\,dx=C+c_0(x-a)+c_1\frac{(x-a)^2}2+c_2\frac{(x-a)^3}3+\cdots=C+\sum_{n=0}^\infty c_n\frac{(x-a)^{n+1}}{n+1}$.
+    \end{enumerate}
+    The radii of convergence of the above power series are both $R$.
+\end{prop}
+
+\begin{prob}
+    Find a power series representation for $f(x)=\arctan x$.
+\end{prob}
+\begin{sol}
+    Recall that $f'(x)=\frac1{x^2+1}$. By using a geometric series, we see that
+    \[\frac1{1+x^2}=1-x^2+x^4-x^6+\cdots=\sum_{n=0}^\infty(-1)^nx^{2n}.\]
+    Integrating, we find that
+    \[f(x)=\sum_{n=0}^\infty(-1)^n\frac{x^{2n+1}}{2n+1}.\]
+    Note that the constant term is zero because $\arctan0=0$.
+\end{sol}
+
+\begin{prob}
+    \hfill
+    \begin{enumerate}
+        \item Show that the function
+        \[f(x)=\sum_{n=0}^\infty\frac{x^n}{n!}\]
+        is a solution of the differential equation $f'(x)=f(x)$.
+        \item Show that $f(x)=e^x$.
+    \end{enumerate}
+\end{prob}
+\begin{sol}
+    \begin{enumerate}
+        \item Taking the derivative termwise, we see that the derivative of
+        \[f(x)=1+x+\frac12x^2+\frac1{3!}x^3+\frac1{4!}x^4+\cdots\]
+        is
+        \[f'(x)=0+1+\frac22x+\frac{3}{3!}x^2+\frac{4}{4!}x^4+\cdots.\]
+        Shifting all terms to the left by one verifies that $f'(x)=f(x)$.
+        
+        \item The main claim that $g(x)=e^{-x}f(x)$ is a constant function. The claim completes the proof because $g(0)=e^0f(0)=1$, so $f(x)=e^x$ follows.
+
+        To show the claim, we will show that $g'(x)=0$ for all $x$. Well, the product rule gives
+        \[g'(x)=e^{-x}f'(x)-e^{-x}f(x)=0.\]
+    \end{enumerate}
+\end{sol}
+
+\begin{prob}
+    Evaluate the series
+    \[\sum_{n=1}^\infty\frac n{2^n}.\]
+\end{prob}
+\begin{sol}
+    The idea is to take a derivative of the series
+    \[\frac1{1-x}=\sum_{n=0}^\infty x^n,\]
+    which gives
+    \[\frac1{(1-x)^2}=\sum_{n=1}^\infty nx^{n-1}.\]
+    Plugging in $x=1/2$ gives
+    \[\frac1{(1-1/2)^2}=\sum_{n=1}^\infty\frac n{2^{n-1}}.\]
+    Doubling gives
+    \[\sum_{n=1}^\infty\frac n{2^n}=\frac12\cdot\frac1{(1-1/2)^2}=2.\]
+\end{sol}
+
+\section{Taylor Series}
+
+\begin{prop}
+    If $f$ has a power series expansion at $a$ as
+    \[f(x)=\sum_{n=0}^\infty c_n(x_a)^n,\]
+    then its coefficients are given by the formula
+    \[c_n=\frac{f^{(n)}(a)}{n!}.\]
+\end{prop}
+\begin{defn}
+    For an infinitely differentiable function $f$, its \textit{Taylor series} at $x=a$ is
+    \[\sum_{n=0}^\infty\frac{f^(n)(a)}{n!}(x-a)^n.\]
+    Then the \textit{$n$th degree Taylor polynomial} of $f$ is
+    \[T_n(x)=\sum_{i=0}^n\frac{f^{(i)}(a)}{i!}(x-a)^i.\]
+    The \textit{remainder} is $R_n(x)=f(x)-T_n(x)$.
+\end{defn}
+\begin{prop}
+    If $f(x)=T_n(x)+R_n(x)$, where $T_n$ is the $n$th degree Taylor polynomial of $f$ at $a$, and
+    \[\lim_{n\to\infty}R_n(x)=0\]
+    for $\left|x-a\right|<R$, then $f$ is equal to the sum of its Taylor series on the interval $\left|x-a\right|<R$.
+\end{prop}
+\begin{prop}[Taylor's inequality]
+    If $\left|f^{(n+1)}(x)\right|\le M$ for $\left|x-a\right|\le d$, then the remainder $R_n(x)$ of the Taylor series satisfies the inequality
+    \[\left|R_n(x)\right|\le\frac M{(n+1)!}\left|x-a\right|^{n+1}\]
+    for $\left|x-a\right|\le d$.
+\end{prop}
+
+\begin{prob}
+    Show that the Taylor series of $\sin x$ at $x=0$ converges to $x=0$.
+\end{prob}
+\begin{sol}
+    It is enough to show that the Taylor remainder $R_n(x)$ goes to zero, for which we use Taylor's inequality. Well, note that
+    \[\left|\frac{d^n}{dx^n}\sin x\right|\le1\]
+    for all $x$ (because the derivative is in $\{\pm\sin x,\pm\cos x\}$), so Taylor's inequality gives
+    \[\left|R_n(x)\right|\le\frac1{(n+1)!}\left|x\right|^{n+1}.\]
+    For any fixed $x$, the right-hand side vanishes as $n\to\infty$.
+\end{sol}
+
+\begin{prob}
+    Compute
+    \[\frac {d^{4}}{dx^{4}}\cos x^2\bigg|_{x=0}.\]
+\end{prob}
+\begin{sol}
+    Because
+    \[\cos x=\sum_{n=0}^\infty(-1)^n\frac{x^{2n}}{(2n)!},\]
+    we see
+    \[\cos x^2=\sum_{n=0}^\infty(-1)^n\frac{x^{4n}}{(2n)!}.\]
+    The coefficient of $x^{4}$ is $-1/2$, so
+    \[\frac {d^{4}}{dx^{16}}\cos x^2\bigg|_{x=0}\cdot\frac{x^{4}}{4!}=-\frac{x^4}2.\]
+    Rearranging, the answer is $-12$.
+\end{sol}
+
+\begin{prob}
+    Compute
+    \[1-\ln2+\frac{(\ln2)^2}{2!}-\frac{(\ln2)^3}{3!}+\cdots.\]
+\end{prob}
+\begin{sol}
+    The given series is the value of
+    \[e^x=\sum_{n=0}^\infty\frac{x^n}{n!}\]
+    at $x=-\ln2$. Thus, the answer is $e^{-\ln2}=-1/2$.
+\end{sol}
+
+\chapter{Ordinary Differential Equations}
+
+\section{Separable Equations}
+
+\begin{prob}
+    Solve the differential equation
+    \[y'+xe^y=0\]
+    with the initial condition $y(0)=0$.
+\end{prob}
+\begin{sol}
+    We use separation of variables. By writing $y'=dy/dx$, the given equation rearranges into
+    \[-e^{-y}\,dy=x\,dx,\]
+    which integrates to $e^{-y}=\frac12x^2+C$. Thus, the solution family is
+    \[y=-\ln\left(\frac12x^2+C\right).\]
+    To get $y(0)=0$, we see we need $-\ln C=0$, which means $C=1$. Thus, the answer is $y=-\ln\left(\frac12x^2+1\right)$.
+\end{sol}
+
+\begin{prob}
+    A tank contains $1000$ liters of brine with $15$ kilograms of dissolved salt. Pure water enters the tank at a rate of $10$ liters per minute. The solution is kept thoroughly mixed and drains from the tank at the same rate. How much salt is in the tank after $t$ minutes?
+\end{prob}
+\begin{sol}
+    Each minute, $1/100$ of the solution is replaced with pure water, so the amount of salt $s(t)$ satisfies
+    \[s'(t)=-\frac1{100}s(t).\]
+    Rearranging gives $\frac1s\,ds=-\frac1{100}\,dt$, so
+    \[\ln s=C-\frac t{100}.\]
+    The initial condition $s(0)=15$ requires $C=\ln 15$, so we find
+    \[s(t)=15e^{-t/100}.\]
+\end{sol}
 
 
-
-
-
-
-\section{Taylor expansion and error}
-
-
-
-
-
-
-
-\chapter{ODE}
-\section{Separable of variables}
 
 
 \section{Integrating factor}
+
+
+
+\begin{prop}[integrating factor]
+    If you can write an ODE in the form 
+    \begin{equation*}
+        \frac{dy}{dx}+P(x)y=Q(x)
+    \end{equation*}
+    then 
+    \begin{equation*}
+        \mu(x)=e^{\int P(x)dx}
+    \end{equation*}
+    is called the \textbf{integrating factor}.
+\end{prop}
+
+
+\begin{prob}
+    Solve the following equation.
+    \begin{equation*}
+        xy'+2y=e^x
+    \end{equation*}
+\end{prob}
+\begin{sol}
+    First we rewrite 
+    \begin{equation*}
+        y'+\frac{2y}{x}=\frac{e^x}{x}
+    \end{equation*}
+    The integrating factor is given by 
+    \begin{equation*}
+        e^{\int 2/x}dx=x^2
+    \end{equation*}
+    Mutliply both sides by $x^2$ we get 
+    \begin{equation*}
+        x^2y'+2xy=xe^x\Rightarrow \frac{d}{dx}\left(x^2y\right)=xe^x
+    \end{equation*}
+    Thus integrating we get 
+    \begin{equation*}
+        x^2y=(x-1)e^x\Rightarrow y=\frac{(x-1)e^x+C}{x^2}
+    \end{equation*}
+    where $x\neq 0$.
+\end{sol}
+
+
+\begin{prob}
+    Solve the following equation.
+    \begin{equation*}
+        y'+2xy=1
+    \end{equation*}
+\end{prob}
+\begin{sol}
+    The integrating factor is $\mu(x)=e^{x^2}$. Then we get 
+    \begin{equation*}
+        e^{x^2}y'+e^{x^2}2xy=e^{x^2}\Rightarrow \frac{d}{dx}\left(e^{x^2}y\right)=e^{x^2}
+    \end{equation*}
+    Integrating, we get 
+    \begin{equation*}
+        y=e^{-x^2}\left(C+\int_0^ae^{x^2}dt\right)
+    \end{equation*}
+    for some constant $a,C$.
+\end{sol}
+
 
 
 
