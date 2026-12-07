@@ -11,6 +11,11 @@
 \usepackage{tikz-cd}
 \usepackage{quiver}
 \usepackage{hyperref,cleveref}
+% solution environment
+\newenvironment{sol}
+    {\noindent\textbf{Solution.}\itshape
+    }
+    {}
 \renewcommand{\familydefault}{ppl}
 \newcommand{\tr}{\text{tr}}
 \newcommand{\R}{\mathbb{R}}
@@ -74,14 +79,183 @@
 \chapter{Basic integrals}
 \section{FTC}
 
+\begin{thm}[Fundamental Theorem of Calculus]
+    If $f$ is \textbf{continuous} on $[a,b]$, then the function $g$ defined by 
+    \begin{equation*}
+        g(x)=\int_a^xf(t)dt, a\leq x\leq b
+    \end{equation*}
+    is such that 
+    \begin{equation*}
+        g'(x)=f(x)
+    \end{equation*}
+   Moreover,  \begin{equation*}
+    \int_a^b f(x)dx=F(b)-F(a)
+\end{equation*}
+where $F$ is an antiderivative of $f$, i.e., $F'=f$.
+\end{thm}
+
+
+\begin{prop}[FTC with chain rule]
+    If $f$ is continuous on $[a,b]$, then 
+    \begin{equation*}
+        g(x)=\int_a^{u(x)}f(t)dt, a\leq u(x)\leq b
+    \end{equation*}
+    then 
+    \begin{equation*}
+        g'(x)=f(u(x))u'(x)
+    \end{equation*}
+\end{prop}
+
+\begin{prob}
+    Find the derivative of following functions.
+    \begin{equation*}
+        h(x)=\int_1^{x}\ln(1+t^2)dt
+    \end{equation*}
+\end{prob}
+\begin{sol}
+    By FTC, $\ln(1+x^2)$.
+\end{sol}
+
+
+\begin{prob}
+    Find the derivative of following functions.
+    \begin{equation*}
+        g(x)=\int_1^{e^x}\ln t dt
+    \end{equation*}
+\end{prob}
+\begin{sol}
+    By FTC with chain rule, 
+\begin{equation*}
+    g'(x)=\ln(e^x)\cdot e^x=xe^{x}
+\end{equation*}
+\end{sol}
+
+
+\begin{prob}
+    What's wrong with the following equation?
+    \begin{equation*}
+        \int_{-1}^1 x^{-4}dx=\frac{x^{-3}}{-3}\bigg\vert_{-1}^1=-\frac{2}{3}
+    \end{equation*}
+\end{prob}
+\begin{sol}
+We cannot apply FTC here because $x^{-4}$ is not continuous on the interval $[-1,1]$.
+\end{sol}
+
+
+
+
+
 \section{Area}
+\begin{prop}
+    The area $A$ bounded by two curves $f(x), g(x)$ and the lines $x=a, x=b$ where $f,g$ are continuous and $f(x)\geq g(x)$ for all $x\in[a,b]$ is 
+    \begin{equation*}
+        A=\int_a^b[f(x)-g(x)]dx
+    \end{equation*}
+\end{prop}
+
+
+\begin{prob}
+    Find the area of the region enclosed by the following curves in the first quadrant.
+    \begin{equation*}
+        y=x^3, y=x
+    \end{equation*}
+\end{prob}
+\begin{sol}
+    The curves intersect at $(0,0), (1,1)$ in the first quadrant and $x\geq x^3$ on $[0,1]$, thus 
+    \begin{equation*}
+        A=\int_0^1 (x-x^3)dx=\frac{1}{4}
+    \end{equation*}
+\end{sol}
+
+\begin{prob}
+    Find the area of the region enclosed by the following curves.
+    \begin{equation*}
+        x=y^4, x=2-y^2
+    \end{equation*}
+\end{prob}
+\begin{sol}
+    We essentially swap the role of $x,y$ and integrate with respect to $y$. The two curves intersect at $(1, -1), (1,1)$. Drawing the picture, we see 
+    \begin{equation*}
+        A=\int_{-1}^1(2-y^2-y^4)dy=\frac{44}{15}
+    \end{equation*}
+\end{sol}
+
 
 
 \section{Volume-washer method}
+\begin{prop}[washer method]
+    One can compute the volume of a solid 
+    \begin{equation*}
+        V=\int_a^bA(x)dx
+    \end{equation*}
+    where $A(x)$ is the area of a moving cross-section obtained by slicing through $x$ (perpendicular to the $x$-axis) or similarly 
+    \begin{equation*}
+        V=\int_c^dA(y)dy
+    \end{equation*}
+\end{prop}
+
+\begin{prob}
+    Find the volume of the solid obtained by rotating the region bounded by the given curves.
+    \begin{equation*}
+        y=6-x^2, y=2
+    \end{equation*}
+    about the $x$-axis.
+\end{prob}
+\begin{sol}
+    The two curves intersect at $x=-2,2$, and we get 
+    \begin{equation*}
+        V=\int_{-2}^2\pi(6-x^2)^2-\pi 2^2dx=\frac{384\pi}{5}
+    \end{equation*}
+\end{sol}
+
+\begin{prob}
+    Using the washer method, find the volume of the solid obtained by rotating the region bounded by the given curves.
+    \begin{equation*}
+        y=x^3, y=0, x=1
+    \end{equation*}
+    about $x=2$.
+\end{prob}
+\begin{sol}
+    The point of intersection is $(1,1)$, and we are integrating wrt $y$
+    \begin{equation*}
+        \int_0^1 \pi(2-y^{1/3})^2-\pi dy=\frac{3\pi}{5}
+    \end{equation*}
+\end{sol}
 
 
 \section{Volume-shell method}
+\begin{prop}[shells method]
+    One can compute the volume of a solid using circumference times height times thickness:
+    \begin{equation*}
+        V=2\pi r h\Delta r
+    \end{equation*}
+\end{prop}
 
+\begin{prob}
+    Using the shells method, find the volume of the solid obtained by rotating the region bounded by the given curves.
+    \begin{equation*}
+        y=x^3, y=0, x=1
+    \end{equation*}
+    about $x=2$.
+\end{prob}
+\begin{sol}
+    \begin{equation*}
+        \int_0^1 2\pi (2-x)x^3dx=\frac{3\pi}{5}
+    \end{equation*}
+\end{sol}
+
+\begin{prob}
+    Using the shells method, find the volume of the solid obtained by rotating the region bounded by the given curves.
+    \begin{equation*}
+        x=2y^2, y\geq 0, x=2
+    \end{equation*}
+    about $y=2$.
+\end{prob}
+\begin{sol}
+    \begin{equation*}
+        \int_0^12\pi(2-y)(2-2y^2)dy=\frac{13\pi}{3}
+    \end{equation*}
+\end{sol}
 
 
 
@@ -90,43 +264,677 @@
 
 
 \section{U-sub}
+\begin{prop}
+    If $u=g(x)$ is a differentiable function whose range is an interval $I$ and $f$ is continuous on $I$, then 
+    \begin{equation*}
+        \int f(g(x))g'(x)dx=\int f(u) du
+    \end{equation*}
+    (If it is a definite integral, make sure to adjust the bounds!)
+\end{prop}
+
+\begin{prob}
+    Evalute the following indefinite integral:
+    \begin{equation*}
+        \int\sin t\sqrt{1+\cos t}dt
+    \end{equation*}
+\end{prob}
+\begin{sol}
+    Let $u=1+\cos t, du=-\sin t dt$, then 
+    \begin{equation*}
+        \int\sin t\sqrt{1+\cos t}dt=-\int\sqrt{u}du=-\frac{2}{3}u^\frac{3}{2}+C=-\frac{2}{3}(1+\cos t)^\frac{3}{2}+C
+    \end{equation*}
+\end{sol}
+
+\begin{prob}
+    Evalute the following indefinite integral:
+    \begin{equation*}
+        \int x\sqrt{x+2}dx
+    \end{equation*}
+\end{prob}
+\begin{sol}
+    Let $u=x+2, du=dx$, then 
+    \begin{equation*}
+        \int x\sqrt{x+2}dx=\int (u-2)u^{1/2}du=\frac{2}{5}u^\frac{5}{2}-\frac{4}{3}u^\frac{3}{2}+C=\frac{2}{5}(x+2)^\frac{5}{2}-\frac{4}{3}(x+2)^\frac{3}{2}+C
+    \end{equation*}
+\end{sol}
+
+\begin{prob}
+    Evalute the following indefinite integral:
+    \begin{equation*}
+        \int\frac{\sec^2x}{\tan^2x}dx
+    \end{equation*}
+\end{prob}
+\begin{sol}
+    Let $u=\tan x$, then $du=\sec^2x dx$, thus 
+    \begin{equation*}
+        \int\frac{\sec^2x}{\tan^2x}dx=\int u^{-2}du=-\frac{1}{u}+C=-\frac{1}{\tan x}+C
+    \end{equation*}
+\end{sol}
+
+
 
 \section{IBP}
+\begin{prop}[Integration by parts]
+    The integration by parts formula is given by 
+    \begin{equation*}
+        \int f(x)g'(x)dx=f(x)g(x)-\int f'(x)g(x)dx
+    \end{equation*}
+    or equivalently,
+    \begin{equation*}
+        \int udv=uv-\int vdu
+    \end{equation*}
+\end{prop}
+
+\begin{prob}
+    Evaluate the following integral.
+    \begin{equation*}
+        \int x\tan^2xdx
+    \end{equation*}
+\end{prob}
+\begin{sol}
+    Let $u=x, dv=\tan^2x dx$, then $v=\tan x-x$.
+    \begin{equation*}
+        \int x\tan^2xdx=x(\tan x-x)-\int (\tan x-x)dx=x\tan x-\frac{x^2}{2}-\ln|\sec x|+C
+    \end{equation*}
+\end{sol}
+
+
+
+
+\begin{prob}
+    Evaluate the following integral.
+    \begin{equation*}
+    \int_0^\pi x\sin x\cos xdx
+    \end{equation*}
+\end{prob}
+\begin{sol}
+    Let $u=x, dv=\sin x\cos xdx=\frac{1}{2}\sin(2x)dx$, then 
+    \begin{equation*}
+        \int_0^\pi x\sin x\cos xdx=-\frac{1}{4}x\cos(2x)\bigg\vert_0^\pi+\frac{1}{4}\int_0^\pi\cos 2x dx=-\frac{\pi}{4}
+    \end{equation*}
+\end{sol}
+
+\begin{prob}
+    Evaluate the following integral.
+    \begin{equation*}
+        \int_0^{2\pi}t^2\sin 2tdt
+    \end{equation*}
+\end{prob}
+\begin{sol}
+    We need to do integration by parts twice. First let $u=t^2, dv=\sin 2tdt$, then 
+    \begin{align*}
+        \int_0^{2\pi}t^2\sin 2tdt&=-\frac{t^2}{2}\cos(2t)\bigg\vert_0^{2\pi}+\int_0^{2\pi}\cos(2t)tdt\\
+        &=-2\pi^2+t\frac{\sin(2t)}{t}\bigg\vert_0^{2\pi}-\int_0^{2\pi}\frac{\sin 2t}{2}dt\\
+        &=-2\pi^2
+    \end{align*}
+\end{sol}
 
 
 \section{Trig integrals}
+\begin{prop}
+    % Requires \usepackage{amsmath}
 
-\section{Trig subsittution}
+\noindent
+\textbf{Strategy for Evaluating \(\displaystyle \int \sin^m x \cos^n x\,dx\)}
+
+\begin{enumerate}
+    \item[(a)] If the power of cosine is odd (\(n=2k+1\)), save one
+    cosine factor and use \(\cos^2 x=1-\sin^2 x\) to express the
+    remaining factors in terms of sine:
+    \[
+    \begin{aligned}
+        \int \sin^m x \cos^{2k+1}x\,dx
+        &= \int \sin^m x\,(\cos^2 x)^k \cos x\,dx \\
+        &= \int \sin^m x\,(1-\sin^2 x)^k \cos x\,dx.
+    \end{aligned}
+    \]
+    Then substitute \(u=\sin x\).
+
+    \item[(b)] If the power of sine is odd (\(m=2k+1\)), save one
+    sine factor and use \(\sin^2 x=1-\cos^2 x\) to express the
+    remaining factors in terms of cosine:
+    \[
+    \begin{aligned}
+        \int \sin^{2k+1}x \cos^n x\,dx
+        &= \int (\sin^2 x)^k \cos^n x \sin x\,dx \\
+        &= \int (1-\cos^2 x)^k \cos^n x \sin x\,dx.
+    \end{aligned}
+    \]
+    Then substitute \(u=\cos x\).
+    [Note that if the powers of both sine and cosine are odd,
+    either (a) or (b) can be used.]
+
+    \item[(c)] If the powers of both sine and cosine are even,
+    use the half-angle identities
+    \[
+        \sin^2 x=\frac12(1-\cos 2x),
+        \qquad
+        \cos^2 x=\frac12(1+\cos 2x).
+    \]
+\end{enumerate}
+\end{prop}
+
+
+\begin{prop}
+    \begin{enumerate}
+        \item[(a)] If the power of secant is even (\(n=2k,\ k\ge 2\)),
+        save a factor of \(\sec^2 x\) and use
+        \(\sec^2 x=1+\tan^2 x\) to express the remaining factors
+        in terms of \(\tan x\):
+        \[
+        \begin{aligned}
+            \int \tan^m x \sec^{2k}x\,dx
+            &= \int \tan^m x\,(\sec^2 x)^{k-1}\sec^2 x\,dx \\
+            &= \int \tan^m x\,(1+\tan^2 x)^{k-1}\sec^2 x\,dx.
+        \end{aligned}
+        \]
+        Then substitute \(u=\tan x\).
+    
+        \item[(b)] If the power of tangent is odd (\(m=2k+1\)),
+        save a factor of \(\sec x\tan x\) and use
+        \(\tan^2 x=\sec^2 x-1\) to express the remaining factors
+        in terms of \(\sec x\):
+        \[
+        \begin{aligned}
+            \int \tan^{2k+1}x \sec^n x\,dx
+            &= \int (\tan^2 x)^k \sec^{n-1}x\,\sec x\tan x\,dx \\
+            &= \int (\sec^2 x-1)^k \sec^{n-1}x\,\sec x\tan x\,dx.
+        \end{aligned}
+        \]
+        Then substitute \(u=\sec x\).
+    \end{enumerate}
+\end{prop}
+
+
+\begin{prop}
+    To evaluate the integrals
+(a) \(\int \sin mx\cos nx\,dx\),
+(b) \(\int \sin mx\sin nx\,dx\), or
+(c) \(\int \cos mx\cos nx\,dx\),
+use the corresponding identity:
+\[
+\begin{aligned}
+    \text{(a)}\quad \sin A\cos B
+    &= \frac12\bigl[\sin(A-B)+\sin(A+B)\bigr], \\[6pt]
+    \text{(b)}\quad \sin A\sin B
+    &= \frac12\bigl[\cos(A-B)-\cos(A+B)\bigr], \\[6pt]
+    \text{(c)}\quad \cos A\cos B
+    &= \frac12\bigl[\cos(A-B)+\cos(A+B)\bigr].
+\end{aligned}
+\]
+\end{prop}
+
+\begin{prob}
+    Evaluate the following integral.
+    \begin{equation*}
+        \int\tan^2xdx
+    \end{equation*}
+\end{prob}
+\begin{sol}
+    \begin{equation*}
+        \int\tan^2xdx=\int\sec^2x-1dx=\tan x-x+C
+    \end{equation*}
+\end{sol}
+
+
+
+\begin{prob}
+    Evaluate the following integral.
+    \begin{equation*}
+        \int\tan^5xdx
+    \end{equation*}
+\end{prob}
+\begin{sol}
+    \begin{align*}
+        \int\tan^5xdx&=\int\tan^3x(\sec^2x-1)dx\\
+        &=\int\tan^3x\sec^3xdx-\int\tan x(\sec^2x-1) dx\\
+        &=\frac{1}{4}\tan^4x-\frac{1}{2}\tan^2x+\int\tan xdx\\
+        &=\frac{1}{4}\tan^4x-\frac{1}{2}\tan^2x+\ln|\sec x|+C
+    \end{align*}
+\end{sol}
+
+\begin{prob}
+    Evaluate the following integral.
+    \begin{equation*}
+        \int\sin x\sec^5xdx
+    \end{equation*}
+\end{prob}
+\begin{sol}
+    We notice $\sin x\sec x=\tan x$, therefore 
+    \begin{equation*}
+        \int\sin x\sec^5xdx=\int\sec^4x\tan xdx
+    \end{equation*}
+    Letting $u=\sec x, du=\sec x\tan x$, we do a $u$-sub and get 
+    \begin{equation*}
+        \int\sin x\sec^5xdx=\int u^3du=\frac{\sec^4x}{4}+C
+    \end{equation*}
+\end{sol}
+
+
+\section{Trig substitution}
+
+\begin{prob}
+    Evaluate the following integral.
+    \begin{equation*}
+        \int \sqrt{x^2+1}dx
+    \end{equation*}
+\end{prob}
+\begin{sol}
+    Let $x=\tan\theta, dx=\sec^2\theta d\theta$, thus 
+    \begin{equation*}
+        \int \sqrt{x^2+1}dx=\int\sec^3\theta
+    \end{equation*}
+    Then we can use a $u$-sub, letting $u=\sec\theta, dv=\sec^2\theta$, we get 
+    \begin{align*}
+        \int\sec^3\theta&=\sec\theta\tan\theta-\int\sec\theta\tan^2\theta\\
+        &=\sec\theta\tan\theta-\int\sec^3\theta d\theta+\int\sec\theta d\theta
+    \end{align*}
+    Rearranging, we get 
+    \begin{equation*}
+        \int\sec^3\theta=\frac{1}{2}\left(\sec\theta\tan\theta+\ln|\sec\theta+\tan\theta|\right)+C
+    \end{equation*}
+    (and you subtitute back in $x=\tan\theta$).
+\end{sol}
+
+
+
+\begin{prob}
+    Evaluate the following integral.
+    \begin{equation*}
+        \int x\sqrt{1-x^4}dx
+    \end{equation*}
+\end{prob}
+\begin{sol}
+    Let $x^2=\sin\theta, 2xdx=\cos\theta d\theta$, then 
+    \begin{align*}
+        \int x\sqrt{1-x^4}dx&=\frac{1}{2}\int\cos^2\theta d\theta\\
+        &=\frac{1}{4}\int(1+\cos 2\theta)d\theta\\
+        &=\frac{\theta}{4}+\frac{\sin\theta\cos\theta}{4}+C\\
+        &=\frac{1}{4}\arcsin x^2+\frac{x^2}{4}\sqrt{1-x^4}+C
+    \end{align*}
+\end{sol}
+
 
 
 \section{Parital fractions}
 
+\begin{prob}
+    Evaluate the following integral.
+    \begin{equation*}
+        \int \frac{x^4+9x^2+x+2}{x^2+9} dx
+    \end{equation*}
+\end{prob}
+\begin{sol}
+We see
+\[
+\frac{x^4+9x^2+x+2}{x^2+9}
+= x^2+\frac{x}{x^2+9}+\frac{2}{x^2+9}.
+\]
+Therefore,
+\[
+\begin{aligned}
+\int \frac{x^4+9x^2+x+2}{x^2+9}\,dx
+&= \int x^2\,dx
+ + \int \frac{x}{x^2+9}\,dx
+ + 2\int \frac{1}{x^2+9}\,dx \\
+&= {
+\frac{x^3}{3}+\frac12\ln(x^2+9)
++\frac23\arctan\left(\frac{x}{3}\right)+C
+}.
+\end{aligned}
+\]
+\end{sol}
 
-
+\begin{prob}
+    Evaluate the following integral.
+    \begin{equation*}
+        \int \frac{x^3+6x-2}{x^4+6x^2} dx
+    \end{equation*}
+\end{prob}
+\begin{sol}
+\[
+\frac{x^3+6x-2}{x^4+6x^2}
+=\frac{x^3+6x-2}{x^2(x^2+6)}
+=\frac{A}{x}+\frac{B}{x^2}+\frac{Cx+D}{x^2+6}.
+\]
+We must have
+\[
+A+C=1,\qquad B+D=0,\qquad 6A=6,\qquad 6B=-2,
+\]
+so
+\[
+A=1,\qquad B=-\frac13,\qquad C=0,\qquad D=\frac13.
+\]
+Thus,
+\[
+\begin{aligned}
+\int \frac{x^3+6x-2}{x^4+6x^2}\,dx
+&= \int\left(
+\frac1x-\frac{1}{3x^2}+\frac{1}{3(x^2+6)}
+\right)\,dx \\
+&= {
+\ln|x|+\frac{1}{3x}
++\frac{1}{3\sqrt6}\arctan\left(\frac{x}{\sqrt6}\right)+C
+}.
+\end{aligned}
+\]
+\end{sol}
 
 \chapter{Techniques for convergence}
 
 \section{Sequences}
+\begin{prob}
+    Find the limit of the following sequence:
+    \begin{equation*}
+        a_n=\sin(n)
+    \end{equation*}
+\end{prob}
+\begin{sol}
+    The series doesn't converge. It alternates between $[-1,1]$.
+\end{sol}
+
+
+\begin{prob}
+    Find the limit of the following sequence:
+    \begin{equation*}
+        a_n=e^{-1/\sqrt{n}}
+    \end{equation*}
+\end{prob}
+\begin{sol}
+    \begin{equation*}
+        \lim_{n\to\infty}e^{-1/\sqrt{n}}=e^0=1
+    \end{equation*}
+\end{sol}
+
+\begin{prob}
+    Find the limit of the following sequence:
+    \begin{equation*}
+        a_n=\sqrt{n+1}-\sqrt{n}
+    \end{equation*}
+\end{prob}
+\begin{sol}
+    We multiply by its conjugate
+    \begin{equation*}
+        \left(\sqrt{n+1}-\sqrt{n}\right)\cdot\frac{\sqrt{n+1}+\sqrt{n}}{\sqrt{n+1}+\sqrt{n}}=\frac{1}{\sqrt{n+1}+\sqrt{n}}\to 0
+    \end{equation*}
+    as $n\to\infty$.
+\end{sol}
+
 
 
 \section{Comparison test}
+\begin{prop}
+    If a series $\sum_{n=1}^\infty a_n$ converges, then $a_n\to 0$ as $n\to\infty$.
+\end{prop}
+
+
+\begin{prop}
+    Suppose that $\sum a_n$ and $\sum b_n$ are series
+with positive terms.
+
+\begin{enumerate}
+    \item[(i)] If $\sum b_n$ is convergent and
+    $a_n \leq b_n$ for all $n$, then
+    $\sum a_n$ is also convergent.
+
+    \item[(ii)] If $\sum b_n$ is divergent and
+    $a_n \geq b_n$ for all $n$, then
+    $\sum a_n$ is also divergent.
+\end{enumerate}
+\end{prop}
+
+
+\begin{prop}
+    Suppose that $\sum a_n$ and $\sum b_n$ are series
+with positive terms. If
+\[
+\lim_{n\to\infty}\frac{a_n}{b_n}=c,
+\]
+where $c$ is a finite number and $c>0$,
+then either both series converge or both diverge.
+\end{prop}
+
+
+
+\begin{prob}
+    Use the comparison test to determine whether the following series converges.
+    \begin{equation*}
+        \sum_{n=1}^\infty\frac{1}{n^n}
+    \end{equation*}
+\end{prob}
+
+
+
+\begin{prob}
+    Use the comparison test to determine whether the following series converges.
+    \begin{equation*}
+        \sum_{n=1}^\infty\frac{2}{\sqrt{n}+2}
+    \end{equation*}
+\end{prob}
+
+
+\begin{prob}
+    Use the comparison test to determine whether the following series converges.
+    \begin{equation*}
+        \sum_{n=1}^\infty\frac{n!}{n^n}
+    \end{equation*}
+\end{prob}
+
+
+
+
+
+
 
 \section{Root test}
+\begin{prop}[Root test]
+    \begin{enumerate}
+        \item[(i)] If
+        $\displaystyle \lim_{n\to\infty} \sqrt[n]{|a_n|} = L < 1$,
+        then the series $\displaystyle \sum_{n=1}^{\infty} a_n$
+        is absolutely convergent (and therefore convergent).
+    
+        \item[(ii)] If
+        $\displaystyle \lim_{n\to\infty} \sqrt[n]{|a_n|} = L > 1$
+        or
+        $\displaystyle \lim_{n\to\infty} \sqrt[n]{|a_n|} = \infty$,
+        then the series $\displaystyle \sum_{n=1}^{\infty} a_n$
+        is divergent.
+    
+        \item[(iii)] If
+        $\displaystyle \lim_{n\to\infty} \sqrt[n]{|a_n|} = 1$,
+        the Root Test is inconclusive.
+    \end{enumerate}
+\end{prop}
+
+
+\begin{prob}
+    Determine whether the following series converges.
+    \begin{equation*}
+        \sum_{n=1}^\infty\frac{(-2)^n}{n^n}
+    \end{equation*}
+\end{prob}
+
+\begin{prob}
+    Determine whether the following series converges.
+    \begin{equation*}
+        \sum_{n=2}^\infty\left(\frac{n}{\ln n}\right)^n
+    \end{equation*}
+\end{prob}
+
+
+
+\begin{prob}
+    Determine whether the following series converges.
+    \begin{equation*}
+        \sum_{n=1}^\infty \frac{n 5^{2n}}{10^{n+1}}
+    \end{equation*}
+\end{prob}
+
+
+
 
 
 \section{Ratio test}
+
+\begin{prop}[Ratio test]
+    \begin{enumerate}
+        \item[(i)] If
+        $\displaystyle \lim_{n\to\infty}
+        \left|\frac{a_{n+1}}{a_n}\right| = L < 1$,
+        then the series $\displaystyle \sum_{n=1}^{\infty} a_n$
+        is absolutely convergent (and therefore convergent).
+    
+        \item[(ii)] If
+        $\displaystyle \lim_{n\to\infty}
+        \left|\frac{a_{n+1}}{a_n}\right| = L > 1$
+        or
+        $\displaystyle \lim_{n\to\infty}
+        \left|\frac{a_{n+1}}{a_n}\right| = \infty$,
+        then the series $\displaystyle \sum_{n=1}^{\infty} a_n$
+        is divergent.
+    
+        \item[(iii)] If
+        $\displaystyle \lim_{n\to\infty}
+        \left|\frac{a_{n+1}}{a_n}\right| = 1$,
+        the Ratio Test is inconclusive; that is, no conclusion
+        can be drawn about the convergence or divergence of
+        $\sum a_n$.
+    \end{enumerate}
+\end{prop}
+
+
+\begin{prob}
+    Determine whether the following series converges.
+    \begin{equation*}
+        \sum_{n=1}^\infty\frac{n!}{n^n}
+    \end{equation*}
+\end{prob}
+
+
+
+\begin{prob}
+    Determine whether the following series converges.
+    \begin{equation*}
+        \sum_{n=1}^\infty\frac{(-2)^n}{n^2}
+    \end{equation*}
+\end{prob}
+
+
+
+
+
+
 
 
 \section{Integral test}
 
 
+\begin{prop}[the integral test]
+    Suppose $f$ is a continuous, positive, decreasing function on
+$[1,\infty)$ and let $a_n=f(n)$. Then the series
+$\sum_{n=1}^{\infty} a_n$ is convergent if and only if the
+improper integral $\int_1^{\infty} f(x)\,dx$ is convergent.
+In other words:
+
+\begin{enumerate}
+    \item[(i)] If $\displaystyle \int_1^{\infty} f(x)\,dx$
+    is convergent, then $\displaystyle \sum_{n=1}^{\infty} a_n$
+    is convergent.
+
+    \item[(ii)] If $\displaystyle \int_1^{\infty} f(x)\,dx$
+    is divergent, then $\displaystyle \sum_{n=1}^{\infty} a_n$
+    is divergent.
+\end{enumerate}
+\end{prop}
+
+
+\begin{prop}[$p$-series]
+    The $p$-series $\displaystyle \sum_{n=1}^{\infty} \frac{1}{n^p}$
+is convergent if $p>1$ and divergent if $p\leq 1$.
+\end{prop}
+
+\begin{prob}
+    Use integral test to determine whether the following series converges.
+    \begin{equation*}
+        \sum_{n=1}^\infty ne^{-n^2}
+    \end{equation*}
+\end{prob}
+
+
+\begin{prob}
+    Use integral test to determine whether the following series converges.
+    \begin{equation*}
+        \sum_{n=1}^\infty \frac{n}{n^4+1}
+    \end{equation*}
+\end{prob}
+
+
+\begin{prob}
+    Use integral test to determine whether the following series converges.
+    \begin{equation*}
+        \sum_{n=1}^\infty n^2e^{-n^3}
+    \end{equation*}
+\end{prob}
+
+
 \section{Alternating series test}
+\begin{prop}
+If the alternating series
+\[
+\sum_{n=1}^{\infty}(-1)^{n-1}b_n
+= b_1-b_2+b_3-b_4+b_5-b_6+\cdots,
+\qquad b_n>0
+\]
+satisfies
+\[
+\begin{aligned}
+\text{(i)}\quad & b_{n+1}\leq b_n
+&& \text{for all } n,\\[6pt]
+\text{(ii)}\quad & \lim_{n\to\infty}b_n=0,
+\end{aligned}
+\]
+then the series is convergent.
+\end{prop}
+
+
+\begin{prob}
+    Determine whether the following series converges.
+    \begin{equation*}
+        \sum_{n=1}^\infty(-1)^{n+1}ne^{-n}
+    \end{equation*}
+\end{prob}
+
+
+
+\begin{prob}
+    Determine whether the following series converges.
+    \begin{equation*}
+        \sum_{n=1}^\infty (-1)^n\frac{n^n}{n!}
+    \end{equation*}
+\end{prob}
+
+
+
+
+\begin{prob}
+    Determine whether the following series converges.
+    \begin{equation*}
+        \sum_{n=1}^\infty(-1)^n\left(\sqrt{n+1}-\sqrt{n}\right)
+    \end{equation*}
+\end{prob}
+
+
 
 
 
 
 \chapter{Taylor series}
-\section{representation of power series}
+\section{Representation of power series}
+
+
+
+
 
 
 \section{Taylor expansion and error}
@@ -134,14 +942,46 @@
 
 
 
+
+
+
 \chapter{ODE}
 \section{Separable of variables}
+
 
 \section{Integrating factor}
 
 
 
 
+
+\chapter{Useful identities}
+\begin{enumerate}
+    \item
+\begin{equation*}
+    \int\tan x dx=\ln|\sec x|+C
+\end{equation*}
+(One can prove this using $u$-sub.)
+\item 
+\begin{equation*}
+    \tan^2+1=\sec^2
+\end{equation*}
+\end{enumerate}
+
+
+
+
+\chapter{Solutions}
+\section{1}
+
+\section{2}
+
+
+\section{3}
+
+\section{4}
+
+\section{5}
 
 
 
