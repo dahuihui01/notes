@@ -112,9 +112,9 @@ where $F$ is an antiderivative of $f$, i.e., $F'=f$.
         h(x)=\int_1^{x}\ln(1+t^2)dt
     \end{equation*}
 \end{prob}
-\begin{sol}
-    By FTC, $\ln(1+x^2)$.
-\end{sol}
+% \begin{sol}
+%     By FTC, $\ln(1+x^2)$.
+% \end{sol}
 
 
 \begin{prob}
@@ -123,12 +123,12 @@ where $F$ is an antiderivative of $f$, i.e., $F'=f$.
         g(x)=\int_1^{e^x}\ln t dt
     \end{equation*}
 \end{prob}
-\begin{sol}
-    By FTC with chain rule, 
-\begin{equation*}
-    g'(x)=\ln(e^x)\cdot e^x=xe^{x}
-\end{equation*}
-\end{sol}
+% \begin{sol}
+%     By FTC with chain rule, 
+% \begin{equation*}
+%     g'(x)=\ln(e^x)\cdot e^x=xe^{x}
+% \end{equation*}
+% \end{sol}
 
 
 \begin{prob}
@@ -137,9 +137,9 @@ where $F$ is an antiderivative of $f$, i.e., $F'=f$.
         \int_{-1}^1 x^{-4}dx=\frac{x^{-3}}{-3}\bigg\vert_{-1}^1=-\frac{2}{3}
     \end{equation*}
 \end{prob}
-\begin{sol}
-We cannot apply FTC here because $x^{-4}$ is not continuous on the interval $[-1,1]$.
-\end{sol}
+% \begin{sol}
+% We cannot apply FTC here because $x^{-4}$ is not continuous on the interval $[-1,1]$.
+% \end{sol}
 
 
 
@@ -160,12 +160,12 @@ We cannot apply FTC here because $x^{-4}$ is not continuous on the interval $[-1
         y=x^3, y=x
     \end{equation*}
 \end{prob}
-\begin{sol}
-    The curves intersect at $(0,0), (1,1)$ in the first quadrant and $x\geq x^3$ on $[0,1]$, thus 
-    \begin{equation*}
-        A=\int_0^1 (x-x^3)dx=\frac{1}{4}
-    \end{equation*}
-\end{sol}
+% \begin{sol}
+%     The curves intersect at $(0,0), (1,1)$ in the first quadrant and $x\geq x^3$ on $[0,1]$, thus 
+%     \begin{equation*}
+%         A=\int_0^1 (x-x^3)dx=\frac{1}{4}
+%     \end{equation*}
+% \end{sol}
 
 \begin{prob}
     Find the area of the region enclosed by the following curves.
@@ -173,12 +173,12 @@ We cannot apply FTC here because $x^{-4}$ is not continuous on the interval $[-1
         x=y^4, x=2-y^2
     \end{equation*}
 \end{prob}
-\begin{sol}
-    We essentially swap the role of $x,y$ and integrate with respect to $y$. The two curves intersect at $(1, -1), (1,1)$. Drawing the picture, we see 
-    \begin{equation*}
-        A=\int_{-1}^1(2-y^2-y^4)dy=\frac{44}{15}
-    \end{equation*}
-\end{sol}
+% \begin{sol}
+%     We essentially swap the role of $x,y$ and integrate with respect to $y$. The two curves intersect at $(1, -1), (1,1)$. Drawing the picture, we see 
+%     \begin{equation*}
+%         A=\int_{-1}^1(2-y^2-y^4)dy=\frac{44}{15}
+%     \end{equation*}
+% \end{sol}
 
 
 
@@ -201,12 +201,12 @@ We cannot apply FTC here because $x^{-4}$ is not continuous on the interval $[-1
     \end{equation*}
     about the $x$-axis.
 \end{prob}
-\begin{sol}
-    The two curves intersect at $x=-2,2$, and we get 
-    \begin{equation*}
-        V=\int_{-2}^2\pi(6-x^2)^2-\pi 2^2dx=\frac{384\pi}{5}
-    \end{equation*}
-\end{sol}
+% \begin{sol}
+%     The two curves intersect at $x=-2,2$, and we get 
+%     \begin{equation*}
+%         V=\int_{-2}^2\pi(6-x^2)^2-\pi 2^2dx=\frac{384\pi}{5}
+%     \end{equation*}
+% \end{sol}
 
 \begin{prob}
     Using the washer method, find the volume of the solid obtained by rotating the region bounded by the given curves.
@@ -215,19 +215,23 @@ We cannot apply FTC here because $x^{-4}$ is not continuous on the interval $[-1
     \end{equation*}
     about $x=2$.
 \end{prob}
-\begin{sol}
-    The point of intersection is $(1,1)$, and we are integrating wrt $y$
-    \begin{equation*}
-        \int_0^1 \pi(2-y^{1/3})^2-\pi dy=\frac{3\pi}{5}
-    \end{equation*}
-\end{sol}
+% \begin{sol}
+%     The point of intersection is $(1,1)$, and we are integrating wrt $y$
+%     \begin{equation*}
+%         \int_0^1 \pi(2-y^{1/3})^2-\pi dy=\frac{3\pi}{5}
+%     \end{equation*}
+% \end{sol}
 
 
 \section{Volume-shell method}
 \begin{prop}[shells method]
     One can compute the volume of a solid using circumference times height times thickness:
     \begin{equation*}
-        V=2\pi r h\Delta r
+        \Delta V=2\pi r h\Delta r
+    \end{equation*}
+    Thus, 
+    \begin{equation*}
+        V=\int 2\pi rh(r)dr
     \end{equation*}
 \end{prop}
 
@@ -238,11 +242,11 @@ We cannot apply FTC here because $x^{-4}$ is not continuous on the interval $[-1
     \end{equation*}
     about $x=2$.
 \end{prob}
-\begin{sol}
-    \begin{equation*}
-        \int_0^1 2\pi (2-x)x^3dx=\frac{3\pi}{5}
-    \end{equation*}
-\end{sol}
+% \begin{sol}
+%     \begin{equation*}
+%         \int_0^1 2\pi (2-x)x^3dx=\frac{3\pi}{5}
+%     \end{equation*}
+% \end{sol}
 
 \begin{prob}
     Using the shells method, find the volume of the solid obtained by rotating the region bounded by the given curves.
@@ -251,11 +255,11 @@ We cannot apply FTC here because $x^{-4}$ is not continuous on the interval $[-1
     \end{equation*}
     about $y=2$.
 \end{prob}
-\begin{sol}
-    \begin{equation*}
-        \int_0^12\pi(2-y)(2-2y^2)dy=\frac{13\pi}{3}
-    \end{equation*}
-\end{sol}
+% \begin{sol}
+%     \begin{equation*}
+%         \int_0^12\pi(2-y)(2-2y^2)dy=\frac{13\pi}{3}
+%     \end{equation*}
+% \end{sol}
 
 
 
@@ -278,12 +282,12 @@ We cannot apply FTC here because $x^{-4}$ is not continuous on the interval $[-1
         \int\sin t\sqrt{1+\cos t}dt
     \end{equation*}
 \end{prob}
-\begin{sol}
-    Let $u=1+\cos t, du=-\sin t dt$, then 
-    \begin{equation*}
-        \int\sin t\sqrt{1+\cos t}dt=-\int\sqrt{u}du=-\frac{2}{3}u^\frac{3}{2}+C=-\frac{2}{3}(1+\cos t)^\frac{3}{2}+C
-    \end{equation*}
-\end{sol}
+% \begin{sol}
+%     Let $u=1+\cos t, du=-\sin t dt$, then 
+%     \begin{equation*}
+%         \int\sin t\sqrt{1+\cos t}dt=-\int\sqrt{u}du=-\frac{2}{3}u^\frac{3}{2}+C=-\frac{2}{3}(1+\cos t)^\frac{3}{2}+C
+%     \end{equation*}
+% \end{sol}
 
 \begin{prob}
     Evalute the following indefinite integral:
@@ -291,12 +295,12 @@ We cannot apply FTC here because $x^{-4}$ is not continuous on the interval $[-1
         \int x\sqrt{x+2}dx
     \end{equation*}
 \end{prob}
-\begin{sol}
-    Let $u=x+2, du=dx$, then 
-    \begin{equation*}
-        \int x\sqrt{x+2}dx=\int (u-2)u^{1/2}du=\frac{2}{5}u^\frac{5}{2}-\frac{4}{3}u^\frac{3}{2}+C=\frac{2}{5}(x+2)^\frac{5}{2}-\frac{4}{3}(x+2)^\frac{3}{2}+C
-    \end{equation*}
-\end{sol}
+% \begin{sol}
+%     Let $u=x+2, du=dx$, then 
+%     \begin{equation*}
+%         \int x\sqrt{x+2}dx=\int (u-2)u^{1/2}du=\frac{2}{5}u^\frac{5}{2}-\frac{4}{3}u^\frac{3}{2}+C=\frac{2}{5}(x+2)^\frac{5}{2}-\frac{4}{3}(x+2)^\frac{3}{2}+C
+%     \end{equation*}
+% \end{sol}
 
 \begin{prob}
     Evalute the following indefinite integral:
@@ -304,12 +308,12 @@ We cannot apply FTC here because $x^{-4}$ is not continuous on the interval $[-1
         \int\frac{\sec^2x}{\tan^2x}dx
     \end{equation*}
 \end{prob}
-\begin{sol}
-    Let $u=\tan x$, then $du=\sec^2x dx$, thus 
-    \begin{equation*}
-        \int\frac{\sec^2x}{\tan^2x}dx=\int u^{-2}du=-\frac{1}{u}+C=-\frac{1}{\tan x}+C
-    \end{equation*}
-\end{sol}
+% \begin{sol}
+%     Let $u=\tan x$, then $du=\sec^2x dx$, thus 
+%     \begin{equation*}
+%         \int\frac{\sec^2x}{\tan^2x}dx=\int u^{-2}du=-\frac{1}{u}+C=-\frac{1}{\tan x}+C
+%     \end{equation*}
+% \end{sol}
 
 
 
@@ -331,12 +335,12 @@ We cannot apply FTC here because $x^{-4}$ is not continuous on the interval $[-1
         \int x\tan^2xdx
     \end{equation*}
 \end{prob}
-\begin{sol}
-    Let $u=x, dv=\tan^2x dx$, then $v=\tan x-x$.
-    \begin{equation*}
-        \int x\tan^2xdx=x(\tan x-x)-\int (\tan x-x)dx=x\tan x-\frac{x^2}{2}-\ln|\sec x|+C
-    \end{equation*}
-\end{sol}
+% \begin{sol}
+%     Let $u=x, dv=\tan^2x dx$, then $v=\tan x-x$.
+%     \begin{equation*}
+%         \int x\tan^2xdx=x(\tan x-x)-\int (\tan x-x)dx=x\tan x-\frac{x^2}{2}-\ln|\sec x|+C
+%     \end{equation*}
+% \end{sol}
 
 
 
@@ -347,12 +351,12 @@ We cannot apply FTC here because $x^{-4}$ is not continuous on the interval $[-1
     \int_0^\pi x\sin x\cos xdx
     \end{equation*}
 \end{prob}
-\begin{sol}
-    Let $u=x, dv=\sin x\cos xdx=\frac{1}{2}\sin(2x)dx$, then 
-    \begin{equation*}
-        \int_0^\pi x\sin x\cos xdx=-\frac{1}{4}x\cos(2x)\bigg\vert_0^\pi+\frac{1}{4}\int_0^\pi\cos 2x dx=-\frac{\pi}{4}
-    \end{equation*}
-\end{sol}
+% \begin{sol}
+%     Let $u=x, dv=\sin x\cos xdx=\frac{1}{2}\sin(2x)dx$, then 
+%     \begin{equation*}
+%         \int_0^\pi x\sin x\cos xdx=-\frac{1}{4}x\cos(2x)\bigg\vert_0^\pi+\frac{1}{4}\int_0^\pi\cos 2x dx=-\frac{\pi}{4}
+%     \end{equation*}
+% \end{sol}
 
 \begin{prob}
     Evaluate the following integral.
@@ -360,14 +364,14 @@ We cannot apply FTC here because $x^{-4}$ is not continuous on the interval $[-1
         \int_0^{2\pi}t^2\sin 2tdt
     \end{equation*}
 \end{prob}
-\begin{sol}
-    We need to do integration by parts twice. First let $u=t^2, dv=\sin 2tdt$, then 
-    \begin{align*}
-        \int_0^{2\pi}t^2\sin 2tdt&=-\frac{t^2}{2}\cos(2t)\bigg\vert_0^{2\pi}+\int_0^{2\pi}\cos(2t)tdt\\
-        &=-2\pi^2+t\frac{\sin(2t)}{t}\bigg\vert_0^{2\pi}-\int_0^{2\pi}\frac{\sin 2t}{2}dt\\
-        &=-2\pi^2
-    \end{align*}
-\end{sol}
+% \begin{sol}
+%     We need to do integration by parts twice. First let $u=t^2, dv=\sin 2tdt$, then 
+%     \begin{align*}
+%         \int_0^{2\pi}t^2\sin 2tdt&=-\frac{t^2}{2}\cos(2t)\bigg\vert_0^{2\pi}+\int_0^{2\pi}\cos(2t)tdt\\
+%         &=-2\pi^2+t\frac{\sin(2t)}{2}\bigg\vert_0^{2\pi}-\int_0^{2\pi}\frac{\sin 2t}{2}dt\\
+%         &=-2\pi^2
+%     \end{align*}
+% \end{sol}
 
 
 \section{Trig integrals}
@@ -470,6 +474,1057 @@ use the corresponding identity:
         \int\tan^2xdx
     \end{equation*}
 \end{prob}
+% \begin{sol}
+%     \begin{equation*}
+%         \int\tan^2xdx=\int\sec^2x-1dx=\tan x-x+C
+%     \end{equation*}
+% \end{sol}
+
+
+
+\begin{prob}
+    Evaluate the following integral.
+    \begin{equation*}
+        \int\tan^5xdx
+    \end{equation*}
+\end{prob}
+% \begin{sol}
+%     \begin{align*}
+%         \int\tan^5xdx&=\int\tan^3x(\sec^2x-1)dx\\
+%         &=\int\tan^3x\sec^3xdx-\int\tan x(\sec^2x-1) dx\\
+%         &=\frac{1}{4}\tan^4x-\frac{1}{2}\tan^2x+\int\tan xdx\\
+%         &=\frac{1}{4}\tan^4x-\frac{1}{2}\tan^2x+\ln|\sec x|+C
+%     \end{align*}
+% \end{sol}
+
+\begin{prob}
+    Evaluate the following integral.
+    \begin{equation*}
+        \int\sin x\sec^5xdx
+    \end{equation*}
+\end{prob}
+% \begin{sol}
+%     We notice $\sin x\sec x=\tan x$, therefore 
+%     \begin{equation*}
+%         \int\sin x\sec^5xdx=\int\sec^4x\tan xdx
+%     \end{equation*}
+%     Letting $u=\sec x, du=\sec x\tan x$, we do a $u$-sub and get 
+%     \begin{equation*}
+%         \int\sin x\sec^5xdx=\int u^3du=\frac{\sec^4x}{4}+C
+%     \end{equation*}
+% \end{sol}
+
+
+\section{Trig substitution}
+
+\begin{prob}
+    Evaluate the following integral.
+    \begin{equation*}
+        \int \sqrt{x^2+1}dx
+    \end{equation*}
+\end{prob}
+% \begin{sol}
+%     Let $x=\tan\theta, dx=\sec^2\theta d\theta$, thus 
+%     \begin{equation*}
+%         \int \sqrt{x^2+1}dx=\int\sec^3\theta
+%     \end{equation*}
+%     Then we can use a $u$-sub, letting $u=\sec\theta, dv=\sec^2\theta$, we get 
+%     \begin{align*}
+%         \int\sec^3\theta&=\sec\theta\tan\theta-\int\sec\theta\tan^2\theta\\
+%         &=\sec\theta\tan\theta-\int\sec^3\theta d\theta+\int\sec\theta d\theta
+%     \end{align*}
+%     Rearranging, we get 
+%     \begin{equation*}
+%         \int\sec^3\theta=\frac{1}{2}\left(\sec\theta\tan\theta+\ln|\sec\theta+\tan\theta|\right)+C
+%     \end{equation*}
+%     (and you subtitute back in $x=\tan\theta$).
+% \end{sol}
+
+
+
+\begin{prob}
+    Evaluate the following integral.
+    \begin{equation*}
+        \int x\sqrt{1-x^4}dx
+    \end{equation*}
+\end{prob}
+% \begin{sol}
+%     Let $x^2=\sin\theta, 2xdx=\cos\theta d\theta$, then 
+%     \begin{align*}
+%         \int x\sqrt{1-x^4}dx&=\frac{1}{2}\int\cos^2\theta d\theta\\
+%         &=\frac{1}{4}\int(1+\cos 2\theta)d\theta\\
+%         &=\frac{\theta}{4}+\frac{\sin\theta\cos\theta}{4}+C\\
+%         &=\frac{1}{4}\arcsin x^2+\frac{x^2}{4}\sqrt{1-x^4}+C
+%     \end{align*}
+% \end{sol}
+
+
+
+\section{Parital fractions}
+
+\begin{prob}
+    Evaluate the following integral.
+    \begin{equation*}
+        \int \frac{x^4+9x^2+x+2}{x^2+9} dx
+    \end{equation*}
+\end{prob}
+% \begin{sol}
+% We see
+% \[
+% \frac{x^4+9x^2+x+2}{x^2+9}
+% = x^2+\frac{x}{x^2+9}+\frac{2}{x^2+9}.
+% \]
+% Therefore,
+% \[
+% \begin{aligned}
+% \int \frac{x^4+9x^2+x+2}{x^2+9}\,dx
+% &= \int x^2\,dx
+%  + \int \frac{x}{x^2+9}\,dx
+%  + 2\int \frac{1}{x^2+9}\,dx \\
+% &= {
+% \frac{x^3}{3}+\frac12\ln(x^2+9)
+% +\frac23\arctan\left(\frac{x}{3}\right)+C
+% }.
+% \end{aligned}
+% \]
+% \end{sol}
+
+\begin{prob}
+    Evaluate the following integral.
+    \begin{equation*}
+        \int \frac{x^3+6x-2}{x^4+6x^2} dx
+    \end{equation*}
+\end{prob}
+% \begin{sol}
+% \[
+% \frac{x^3+6x-2}{x^4+6x^2}
+% =\frac{x^3+6x-2}{x^2(x^2+6)}
+% =\frac{A}{x}+\frac{B}{x^2}+\frac{Cx+D}{x^2+6}.
+% \]
+% We must have
+% \[
+% A+C=1,\qquad B+D=0,\qquad 6A=6,\qquad 6B=-2,
+% \]
+% so
+% \[
+% A=1,\qquad B=-\frac13,\qquad C=0,\qquad D=\frac13.
+% \]
+% Thus,
+% \[
+% \begin{aligned}
+% \int \frac{x^3+6x-2}{x^4+6x^2}\,dx
+% &= \int\left(
+% \frac1x-\frac{1}{3x^2}+\frac{1}{3(x^2+6)}
+% \right)\,dx \\
+% &= {
+% \ln|x|+\frac{1}{3x}
+% +\frac{1}{3\sqrt6}\arctan\left(\frac{x}{\sqrt6}\right)+C
+% }.
+% \end{aligned}
+% \]
+% \end{sol}
+
+\chapter{Techniques for convergence}
+
+\section{Sequences}
+\begin{prob}
+    Find the limit of the following sequence:
+    \begin{equation*}
+        a_n=\sin(n)
+    \end{equation*}
+\end{prob}
+% \begin{sol}
+%     The series doesn't converge. It alternates between $[-1,1]$.
+% \end{sol}
+
+
+\begin{prob}
+    Find the limit of the following sequence:
+    \begin{equation*}
+        a_n=e^{-1/\sqrt{n}}
+    \end{equation*}
+\end{prob}
+% \begin{sol}
+%     \begin{equation*}
+%         \lim_{n\to\infty}e^{-1/\sqrt{n}}=e^0=1
+%     \end{equation*}
+% \end{sol}
+
+\begin{prob}
+    Find the limit of the following sequence:
+    \begin{equation*}
+        a_n=\sqrt{n+1}-\sqrt{n}
+    \end{equation*}
+\end{prob}
+% \begin{sol}
+%     We multiply by its conjugate
+%     \begin{equation*}
+%         \left(\sqrt{n+1}-\sqrt{n}\right)\cdot\frac{\sqrt{n+1}+\sqrt{n}}{\sqrt{n+1}+\sqrt{n}}=\frac{1}{\sqrt{n+1}+\sqrt{n}}\to 0
+%     \end{equation*}
+%     as $n\to\infty$.
+% \end{sol}
+
+
+
+\section{Comparison test}
+\begin{prop}
+    If a series $\sum_{n=1}^\infty a_n$ converges, then $a_n\to 0$ as $n\to\infty$.
+\end{prop}
+
+
+\begin{prop}
+    Suppose that $\sum a_n$ and $\sum b_n$ are series
+with positive terms.
+
+\begin{enumerate}
+    \item[(i)] If $\sum b_n$ is convergent and
+    $a_n \leq b_n$ for all $n$, then
+    $\sum a_n$ is also convergent.
+
+    \item[(ii)] If $\sum b_n$ is divergent and
+    $a_n \geq b_n$ for all $n$, then
+    $\sum a_n$ is also divergent.
+\end{enumerate}
+\end{prop}
+
+
+\begin{prop}
+    Suppose that $\sum a_n$ and $\sum b_n$ are series
+with positive terms. If
+\[
+\lim_{n\to\infty}\frac{a_n}{b_n}=c,
+\]
+where $c$ is a finite number and $c>0$,
+then either both series converge or both diverge.
+\end{prop}
+
+
+
+\begin{prob}
+    Use the comparison test to determine whether the following series converges.
+    \begin{equation*}
+        \sum_{n=1}^\infty\frac{1}{n^n}
+    \end{equation*}
+\end{prob}
+% \begin{sol}
+%     For all $n$, 
+% \begin{equation*}
+%     \frac{1}{n^n}\leq\frac{1}{2^{n-1}}
+% \end{equation*}
+% Because 
+% \begin{equation*}
+%     \sum_{n=1}^\infty\frac{1}{2^{n-1}}
+% \end{equation*}
+% converges by the geometric series test, 
+% \begin{equation*}
+%     \sum_{n=1}^\infty\frac{1}{n^n}
+% \end{equation*}
+% must converge as well.
+% \end{sol}
+
+
+
+\begin{prob}
+    Use the comparison test to determine whether the following series converges.
+    \begin{equation*}
+        \sum_{n=1}^\infty\frac{2}{\sqrt{n}+2}
+    \end{equation*}
+\end{prob}
+% \begin{sol}
+%     Since 
+%     \begin{equation*}
+%         \frac{2}{\sqrt{n}+2}\geq\frac{2}{n+2}\geq \frac{2}{2n}
+%     \end{equation*}
+%     We know since $\sum_{n=1}^\infty\frac{1}{n}$
+%     diverges, $\sum_{n=1}^\infty \frac{2}{\sqrt{n}+2}$ must diverge as well.
+% \end{sol}
+
+
+\begin{prob}
+    Use the comparison test to determine whether the following series converges.
+    \begin{equation*}
+        \sum_{n=1}^\infty\frac{n!}{n^n}
+    \end{equation*}
+\end{prob}
+% \begin{sol}
+%     We have 
+%     \begin{equation*}
+%         \frac{n!}{n^n}=\frac{1}{n}\cdot\frac{2}{n}\cdot\dots\cdot\frac{n}{n}
+%     \end{equation*}
+%     We have 
+%     \begin{equation*}
+%         \frac{k}{n}\leq 1, k=3,4, \dots, n
+%     \end{equation*}
+%     Thus 
+%     \begin{equation*}
+%         \frac{n!}{n^n}\leq\frac{2}{n^2}
+%     \end{equation*}
+%     because the latter converges, our series $ \sum_{n=1}^\infty\frac{n!}{n^n}$ must converge as well.
+% \end{sol}
+
+
+
+
+
+
+\section{Root test}
+\begin{prop}[Root test]
+    \begin{enumerate}
+        \item[(i)] If
+        $\displaystyle \lim_{n\to\infty} \sqrt[n]{|a_n|} = L < 1$,
+        then the series $\displaystyle \sum_{n=1}^{\infty} a_n$
+        is absolutely convergent (and therefore convergent).
+    
+        \item[(ii)] If
+        $\displaystyle \lim_{n\to\infty} \sqrt[n]{|a_n|} = L > 1$
+        or
+        $\displaystyle \lim_{n\to\infty} \sqrt[n]{|a_n|} = \infty$,
+        then the series $\displaystyle \sum_{n=1}^{\infty} a_n$
+        is divergent.
+    
+        \item[(iii)] If
+        $\displaystyle \lim_{n\to\infty} \sqrt[n]{|a_n|} = 1$,
+        the Root Test is inconclusive.
+    \end{enumerate}
+\end{prop}
+
+
+\begin{prob}
+    Determine whether the following series converges.
+    \begin{equation*}
+        \sum_{n=1}^\infty\frac{(-2)^n}{n^n}
+    \end{equation*}
+\end{prob}
+% \begin{sol}
+%     Using the root test,
+%     \begin{equation*}
+%         \lim_{n\to\infty}a_n^\frac{1}{n}=\lim_{n\to\infty}\frac{-2}{n}=0
+%     \end{equation*}
+%     so the series converges absolutely.
+% \end{sol}
+
+
+\begin{prob}
+    Determine whether the following series converges.
+    \begin{equation*}
+        \sum_{n=2}^\infty\left(\frac{n}{\ln n}\right)^n
+    \end{equation*}
+\end{prob}
+% \begin{sol}
+%     We see 
+%     \begin{equation*}
+%         \lim_{n\to\infty}a_n^\frac{1}{n}=\lim_{n\to\infty}\frac{n}{\ln n}=\infty
+%     \end{equation*}
+%     so the series does not converge.
+% \end{sol}
+
+
+
+
+
+\begin{prob}
+    Determine whether the following series converges.
+    \begin{equation*}
+        \sum_{n=1}^\infty \frac{n 5^{2n}}{10^{n+1}}
+    \end{equation*}
+\end{prob}
+% \begin{sol}
+%     We have 
+%     \begin{equation*}
+%         \lim_{n\to\infty}a_n^\frac{1}{n}=\lim_{n\to\infty}\frac{n^\frac{1}{n}25}{10^\frac{1}{n}10}=\frac{5}{2}
+%     \end{equation*}
+%     so the series diverges.
+% \end{sol}
+
+
+
+\section{Ratio test}
+
+\begin{prop}[Ratio test]
+    \begin{enumerate}
+        \item[(i)] If
+        $\displaystyle \lim_{n\to\infty}
+        \left|\frac{a_{n+1}}{a_n}\right| = L < 1$,
+        then the series $\displaystyle \sum_{n=1}^{\infty} a_n$
+        is absolutely convergent (and therefore convergent).
+    
+        \item[(ii)] If
+        $\displaystyle \lim_{n\to\infty}
+        \left|\frac{a_{n+1}}{a_n}\right| = L > 1$
+        or
+        $\displaystyle \lim_{n\to\infty}
+        \left|\frac{a_{n+1}}{a_n}\right| = \infty$,
+        then the series $\displaystyle \sum_{n=1}^{\infty} a_n$
+        is divergent.
+    
+        \item[(iii)] If
+        $\displaystyle \lim_{n\to\infty}
+        \left|\frac{a_{n+1}}{a_n}\right| = 1$,
+        the Ratio Test is inconclusive; that is, no conclusion
+        can be drawn about the convergence or divergence of
+        $\sum a_n$.
+    \end{enumerate}
+\end{prop}
+
+
+
+
+\begin{prob}
+    Determine whether the following series converges.
+    \begin{equation*}
+        \sum_{n=1}^\infty\frac{n!}{n^n}
+    \end{equation*}
+\end{prob}
+% \begin{sol}
+%     Using the ratio test,
+%     \begin{equation*}
+%         \frac{a_{n+1}}{a_n}=\frac{n^n}{(n+1)^n}=\left(1+\frac{1}{n}\right)^{-n}
+%     \end{equation*}
+%     when we take the limit $n\to\infty$, the RHS goes to $1/e$, which means the series converges.
+% \end{sol}
+
+
+
+\begin{prob}
+    Determine whether the following series converges.
+    \begin{equation*}
+        \sum_{n=1}^\infty\frac{(-2)^n}{n^2}
+    \end{equation*}
+\end{prob}
+% \begin{sol}
+%     \begin{equation*}
+%         \lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|=\lim_{n\to\infty}2\left(\frac{n}{n+1}\right)^2=2>1
+%     \end{equation*}
+%     so the series does not converge.
+% \end{sol}
+
+
+
+
+
+
+
+
+\section{Integral test}
+
+
+\begin{prop}[the integral test]
+    Suppose $f$ is a continuous, positive, decreasing function on
+$[1,\infty)$ and let $a_n=f(n)$. Then the series
+$\sum_{n=1}^{\infty} a_n$ is convergent if and only if the
+improper integral $\int_1^{\infty} f(x)\,dx$ is convergent.
+In other words:
+
+\begin{enumerate}
+    \item[(i)] If $\displaystyle \int_1^{\infty} f(x)\,dx$
+    is convergent, then $\displaystyle \sum_{n=1}^{\infty} a_n$
+    is convergent.
+
+    \item[(ii)] If $\displaystyle \int_1^{\infty} f(x)\,dx$
+    is divergent, then $\displaystyle \sum_{n=1}^{\infty} a_n$
+    is divergent.
+\end{enumerate}
+\end{prop}
+
+
+\begin{prop}[$p$-series]
+    The $p$-series $\displaystyle \sum_{n=1}^{\infty} \frac{1}{n^p}$
+is convergent if $p>1$ and divergent if $p\leq 1$.
+\end{prop}
+
+\begin{prob}
+    Use integral test to determine whether the following series converges.
+    \begin{equation*}
+        \sum_{n=1}^\infty ne^{-n^2}
+    \end{equation*}
+\end{prob}
+% \begin{sol}
+%     Let $f(x)=xe^{-x^2}$, where $f$ is continuous and positive, 
+%     \begin{equation*}
+%         \int_1^\infty f(x)dx=\lim_{a\to\infty}\int_1^a xe^{-x^2}dx=\lim_{a\to\infty}-\frac{1}{2}e^{-x^2}\bigg\vert_1^a=\frac{1}{2e}<\infty
+%     \end{equation*}
+%     so the series converges.
+% \end{sol}
+
+
+\begin{prob}
+    Use integral test to determine whether the following series converges.
+    \begin{equation*}
+        \sum_{n=1}^\infty \frac{n}{n^4+1}
+    \end{equation*}
+\end{prob}
+% \begin{sol}
+%     Let $f=\frac{x}{x^4+1}$, we see $f$ is continuous and positive on $[1,\infty)$, thus we are evaluating
+%     \begin{equation*}
+%         \int_1^\infty\frac{x}{x^4+1}dx
+%     \end{equation*}
+%     Let $u=x^2$, then $du=2xdx$, hence 
+%     \begin{equation*}
+%         \int_1^\infty\frac{x}{x^4+1}dx=\frac{1}{2}\int_1^\infty\frac{1}{1+u^2}du=\frac{1}{2}\arctan u\bigg\vert_1^\infty=\frac{\pi}{8}<\infty
+%     \end{equation*}
+%     hence the series converges.
+% \end{sol}
+
+
+\section{Alternating series test}
+\begin{prop}
+If the alternating series
+\[
+\sum_{n=1}^{\infty}(-1)^{n-1}b_n
+= b_1-b_2+b_3-b_4+b_5-b_6+\cdots,
+\qquad b_n>0
+\]
+satisfies
+\[
+\begin{aligned}
+\text{(i)}\quad & b_{n+1}\leq b_n
+&& \text{for all } n,\\[6pt]
+\text{(ii)}\quad & \lim_{n\to\infty}b_n=0,
+\end{aligned}
+\]
+then the series is convergent.
+\end{prop}
+
+
+\begin{prob}
+    Determine whether the following series converges.
+    \begin{equation*}
+        \sum_{n=1}^\infty(-1)^{n+1}ne^{-n}
+    \end{equation*}
+\end{prob}
+% \begin{sol}
+%     Let $b_n=ne^{-n}$, then we know $\lim_{n\to\infty}b_n=0$, and 
+%     \begin{equation*}
+%         \frac{b_{n+1}}{b_n}=\frac{n+1}{ne}\leq\frac{2}{e}<1
+%     \end{equation*}
+%     hence converges by alternating series test.
+% \end{sol}
+
+
+
+\begin{prob}
+    Determine whether the following series converges.
+    \begin{equation*}
+        \sum_{n=1}^\infty (-1)^n\frac{n^n}{n!}
+    \end{equation*}
+\end{prob}
+% \begin{sol}
+%     Since $n!\leq n^n$, we see 
+%     \begin{equation*}
+%         \lim_{n\to\infty}\left|(-1)^n\frac{n^n}{n!}\right|\geq1\neq 0
+%     \end{equation*}
+%     hence the series diverges.
+% \end{sol}
+
+
+
+
+\begin{prob}
+    Determine whether the following series converges.
+    \begin{equation*}
+        \sum_{n=1}^\infty(-1)^n\left(\sqrt{n+1}-\sqrt{n}\right)
+    \end{equation*}
+\end{prob}
+% \begin{sol}
+%     Let $b_n=\sqrt{n+1}-\sqrt{n}$, then 
+%     \begin{equation*}
+%         b_n=\frac{1}{\sqrt{n+1}+\sqrt{n}}
+%     \end{equation*}
+%     which tends to $0$ and is decreasing. Hence the series converges by alternating series test.
+% \end{sol}
+
+\chapter{Taylor series}
+
+\section{Representation of functions as power series}
+
+\begin{prop}
+    If the power series $\sum_nc_n(x-a)^n$ has radius of convergence $R>0$, then the function $f$ defined by
+    \[f(x)=c_0+c_1(x-a)+c_2(x-a)^2+\cdots=\sum_{n=0}^\infty c_n(x-a)^n\]
+    is differentiable (and therefore continuous) on the interval $(a-R,a+R)$, and
+    \begin{enumerate}
+        \item $\displaystyle f'(x)=c_1+2c_2(x-a)+3c_3(x-a)^2+\cdots=\sum_{n=1}^\infty nc_n(x-a)^{n-1}$,
+        \item $\displaystyle\int f(x)\,dx=C+c_0(x-a)+c_1\frac{(x-a)^2}2+c_2\frac{(x-a)^3}3+\cdots=C+\sum_{n=0}^\infty c_n\frac{(x-a)^{n+1}}{n+1}$.
+    \end{enumerate}
+    The radii of convergence of the above power series are both $R$.
+\end{prop}
+
+\begin{prob}
+    Find a power series representation for $f(x)=\arctan x$.
+\end{prob}
+% \begin{sol}
+%     Recall that $f'(x)=\frac1{x^2+1}$. By using a geometric series, we see that
+%     \[\frac1{1+x^2}=1-x^2+x^4-x^6+\cdots=\sum_{n=0}^\infty(-1)^nx^{2n}.\]
+%     Integrating, we find that
+%     \[f(x)=\sum_{n=0}^\infty(-1)^n\frac{x^{2n+1}}{2n+1}.\]
+%     Note that the constant term is zero because $\arctan0=0$.
+% \end{sol}
+
+\begin{prob}
+    \hfill
+    \begin{enumerate}
+        \item Show that the function
+        \[f(x)=\sum_{n=0}^\infty\frac{x^n}{n!}\]
+        is a solution of the differential equation $f'(x)=f(x)$.
+        \item Show that $f(x)=e^x$.
+    \end{enumerate}
+\end{prob}
+% \begin{sol}
+%     \begin{enumerate}
+%         \item Taking the derivative termwise, we see that the derivative of
+%         \[f(x)=1+x+\frac12x^2+\frac1{3!}x^3+\frac1{4!}x^4+\cdots\]
+%         is
+%         \[f'(x)=0+1+\frac22x+\frac{3}{3!}x^2+\frac{4}{4!}x^4+\cdots.\]
+%         Shifting all terms to the left by one verifies that $f'(x)=f(x)$.
+        
+%         \item The main claim that $g(x)=e^{-x}f(x)$ is a constant function. The claim completes the proof because $g(0)=e^0f(0)=1$, so $f(x)=e^x$ follows.
+
+%         To show the claim, we will show that $g'(x)=0$ for all $x$. Well, the product rule gives
+%         \[g'(x)=e^{-x}f'(x)-e^{-x}f(x)=0.\]
+%     \end{enumerate}
+% \end{sol}
+
+\begin{prob}
+    Evaluate the series
+    \[\sum_{n=1}^\infty\frac n{2^n}.\]
+\end{prob}
+% \begin{sol}
+%     The idea is to take a derivative of the series
+%     \[\frac1{1-x}=\sum_{n=0}^\infty x^n,\]
+%     which gives
+%     \[\frac1{(1-x)^2}=\sum_{n=1}^\infty nx^{n-1}.\]
+%     Plugging in $x=1/2$ gives
+%     \[\frac1{(1-1/2)^2}=\sum_{n=1}^\infty\frac n{2^{n-1}}.\]
+%     Doubling gives
+%     \[\sum_{n=1}^\infty\frac n{2^n}=\frac12\cdot\frac1{(1-1/2)^2}=2.\]
+% \end{sol}
+
+\section{Taylor Series}
+
+\begin{prop}
+    If $f$ has a power series expansion at $a$ as
+    \[f(x)=\sum_{n=0}^\infty c_n(x-a)^n,\]
+    then its coefficients are given by the formula
+    \[c_n=\frac{f^{(n)}(a)}{n!}.\]
+    For an infinitely differentiable function $f$, its \textit{Taylor series} at $x=a$ is
+    \[\sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(x-a)^n.\]
+    Then the \textit{$n$th degree Taylor polynomial} of $f$ is
+    \[T_n(x)=\sum_{i=0}^n\frac{f^{(i)}(a)}{i!}(x-a)^i.\]
+    The \textit{remainder} is $R_n(x)=f(x)-T_n(x)$.
+\end{prop}
+\begin{prop}
+    If $f(x)=T_n(x)+R_n(x)$, where $T_n$ is the $n$th degree Taylor polynomial of $f$ at $a$, and
+    \[\lim_{n\to\infty}R_n(x)=0\]
+    for $\left|x-a\right|<R$, then $f$ is equal to the sum of its Taylor series on the interval $\left|x-a\right|<R$.
+\end{prop}
+\begin{prop}[Taylor's inequality]
+    If $\left|f^{(n+1)}(x)\right|\le M$ for $\left|x-a\right|\le d$, then the remainder $R_n(x)$ of the Taylor series satisfies the inequality
+    \[\left|R_n(x)\right|\le\frac M{(n+1)!}\left|x-a\right|^{n+1}\]
+    for $\left|x-a\right|\le d$.
+\end{prop}
+
+\begin{prob}
+    Show that the Taylor series of $\sin x$ at $x=0$ converges to $x=0$.
+\end{prob}
+% \begin{sol}
+%     It is enough to show that the Taylor remainder $R_n(x)$ goes to zero, for which we use Taylor's inequality. Well, note that
+%     \[\left|\frac{d^n}{dx^n}\sin x\right|\le1\]
+%     for all $x$ (because the derivative is in $\{\pm\sin x,\pm\cos x\}$), so Taylor's inequality gives
+%     \[\left|R_n(x)\right|\le\frac1{(n+1)!}\left|x\right|^{n+1}.\]
+%     For any fixed $x$, the right-hand side vanishes as $n\to\infty$.
+% \end{sol}
+
+\begin{prob}
+    Compute
+    \[\frac {d^{4}}{dx^{4}}\cos x^2\bigg|_{x=0}.\]
+\end{prob}
+% \begin{sol}
+%     Because
+%     \[\cos x=\sum_{n=0}^\infty(-1)^n\frac{x^{2n}}{(2n)!},\]
+%     we see
+%     \[\cos x^2=\sum_{n=0}^\infty(-1)^n\frac{x^{4n}}{(2n)!}.\]
+%     The coefficient of $x^{4}$ is $-1/2$, so
+%     \[\frac {d^{4}}{dx^{16}}\cos x^2\bigg|_{x=0}\cdot\frac{x^{4}}{4!}=-\frac{x^4}2.\]
+%     Rearranging, the answer is $-12$.
+% \end{sol}
+
+\begin{prob}
+    Compute
+    \[1-\ln2+\frac{(\ln2)^2}{2!}-\frac{(\ln2)^3}{3!}+\cdots.\]
+\end{prob}
+% \begin{sol}
+%     The given series is the value of
+%     \[e^x=\sum_{n=0}^\infty\frac{x^n}{n!}\]
+%     at $x=-\ln2$. Thus, the answer is $e^{-\ln2}=-1/2$.
+% \end{sol}
+
+\chapter{Ordinary Differential Equations}
+
+\section{Separable Equations}
+
+\begin{prob}
+    Solve the differential equation
+    \[y'+xe^y=0\]
+    with the initial condition $y(0)=0$.
+\end{prob}
+% \begin{sol}
+%     We use separation of variables. By writing $y'=dy/dx$, the given equation rearranges into
+%     \[-e^{-y}\,dy=x\,dx,\]
+%     which integrates to $e^{-y}=\frac12x^2+C$. Thus, the solution family is
+%     \[y=-\ln\left(\frac12x^2+C\right).\]
+%     To get $y(0)=0$, we see we need $-\ln C=0$, which means $C=1$. Thus, the answer is $y=-\ln\left(\frac12x^2+1\right)$.
+% \end{sol}
+
+\begin{prob}
+    A tank contains $1000$ liters of brine with $15$ kilograms of dissolved salt. Pure water enters the tank at a rate of $10$ liters per minute. The solution is kept thoroughly mixed and drains from the tank at the same rate. How much salt is in the tank after $t$ minutes?
+\end{prob}
+% \begin{sol}
+%     Each minute, $1/100$ of the solution is replaced with pure water, so the amount of salt $s(t)$ satisfies
+%     \[s'(t)=-\frac1{100}s(t).\]
+%     Rearranging gives $\frac1s\,ds=-\frac1{100}\,dt$, so
+%     \[\ln s=C-\frac t{100}.\]
+%     The initial condition $s(0)=15$ requires $C=\ln 15$, so we find
+%     \[s(t)=15e^{-t/100}.\]
+% \end{sol}
+
+
+
+
+\section{Integrating factor}
+
+
+
+\begin{prop}[integrating factor]
+    If you can write an ODE in the form 
+    \begin{equation*}
+        \frac{dy}{dx}+P(x)y=Q(x)
+    \end{equation*}
+    then 
+    \begin{equation*}
+        \mu(x)=e^{\int P(x)dx}
+    \end{equation*}
+    is called the \textbf{integrating factor}.
+\end{prop}
+
+
+\begin{prob}
+    Solve the following equation.
+    \begin{equation*}
+        xy'+2y=e^x
+    \end{equation*}
+\end{prob}
+% \begin{sol}
+%     First we rewrite 
+%     \begin{equation*}
+%         y'+\frac{2y}{x}=\frac{e^x}{x}
+%     \end{equation*}
+%     The integrating factor is given by 
+%     \begin{equation*}
+%         e^{\int 2/x}dx=x^2
+%     \end{equation*}
+%     Mutliply both sides by $x^2$ we get 
+%     \begin{equation*}
+%         x^2y'+2xy=xe^x\Rightarrow \frac{d}{dx}\left(x^2y\right)=xe^x
+%     \end{equation*}
+%     Thus integrating we get 
+%     \begin{equation*}
+%         x^2y=(x-1)e^x\Rightarrow y=\frac{(x-1)e^x+C}{x^2}
+%     \end{equation*}
+%     where $x\neq 0$.
+% \end{sol}
+
+
+\begin{prob}
+    Solve the following equation.
+    \begin{equation*}
+        y'+2xy=1
+    \end{equation*}
+\end{prob}
+% \begin{sol}
+%     The integrating factor is $\mu(x)=e^{x^2}$. Then we get 
+%     \begin{equation*}
+%         e^{x^2}y'+e^{x^2}2xy=e^{x^2}\Rightarrow \frac{d}{dx}\left(e^{x^2}y\right)=e^{x^2}
+%     \end{equation*}
+%     Integrating, we get 
+%     \begin{equation*}
+%         y=e^{-x^2}\left(C+\int_0^ae^{x^2}dt\right)
+%     \end{equation*}
+%     for some constant $a,C$.
+% \end{sol}
+
+
+
+
+
+
+\chapter{Useful identities}
+\begin{enumerate}
+    \item \begin{equation*}
+        \frac{d}{dx}\left(\sec x\right)=\tan x \sec x
+    \end{equation*}
+    \item
+\begin{equation*}
+    \int\tan x dx=\ln|\sec x|+C
+\end{equation*}
+(One can prove this using $u$-sub.)
+\item \begin{equation*}
+    \int\sec x dx=\ln|\sec x+\tan x|+C
+\end{equation*}
+\item 
+\begin{equation*}
+    \tan^2+1=\sec^2
+\end{equation*}
+\item \begin{equation*}
+    \int\frac{1}{1+x^2}=\arctan x+C
+\end{equation*}
+\item \begin{equation*}
+    \int\frac{1}{1-x^2}=\frac{1}{2}\left(\int\frac{1}{1+x}+\int\frac{1}{1-x}\right)=\frac{1}{2}\ln\left|\frac{1+x}{1-x}\right|+C
+\end{equation*}
+\end{enumerate}
+
+
+
+
+\chapter{Solutions}
+
+\section{FTC}
+
+
+\begin{prob}
+    Find the derivative of following functions.
+    \begin{equation*}
+        h(x)=\int_1^{x}\ln(1+t^2)dt
+    \end{equation*}
+\end{prob}
+\begin{sol}
+    By FTC, $\ln(1+x^2)$.
+\end{sol}
+
+
+\begin{prob}
+    Find the derivative of following functions.
+    \begin{equation*}
+        g(x)=\int_1^{e^x}\ln t dt
+    \end{equation*}
+\end{prob}
+\begin{sol}
+    By FTC with chain rule, 
+\begin{equation*}
+    g'(x)=\ln(e^x)\cdot e^x=xe^{x}
+\end{equation*}
+\end{sol}
+
+
+\begin{prob}
+    What's wrong with the following equation?
+    \begin{equation*}
+        \int_{-1}^1 x^{-4}dx=\frac{x^{-3}}{-3}\bigg\vert_{-1}^1=-\frac{2}{3}
+    \end{equation*}
+\end{prob}
+\begin{sol}
+We cannot apply FTC here because $x^{-4}$ is not continuous on the interval $[-1,1]$.
+\end{sol}
+
+
+
+
+
+\section{Area}
+
+
+\begin{prob}
+    Find the area of the region enclosed by the following curves in the first quadrant.
+    \begin{equation*}
+        y=x^3, y=x
+    \end{equation*}
+\end{prob}
+\begin{sol}
+    The curves intersect at $(0,0), (1,1)$ in the first quadrant and $x\geq x^3$ on $[0,1]$, thus 
+    \begin{equation*}
+        A=\int_0^1 (x-x^3)dx=\frac{1}{4}
+    \end{equation*}
+\end{sol}
+
+\begin{prob}
+    Find the area of the region enclosed by the following curves.
+    \begin{equation*}
+        x=y^4, x=2-y^2
+    \end{equation*}
+\end{prob}
+\begin{sol}
+    We essentially swap the role of $x,y$ and integrate with respect to $y$. The two curves intersect at $(1, -1), (1,1)$. Drawing the picture, we see 
+    \begin{equation*}
+        A=\int_{-1}^1(2-y^2-y^4)dy=\frac{44}{15}
+    \end{equation*}
+\end{sol}
+
+
+
+\section{Volume-washer method}
+
+
+\begin{prob}
+    Find the volume of the solid obtained by rotating the region bounded by the given curves.
+    \begin{equation*}
+        y=6-x^2, y=2
+    \end{equation*}
+    about the $x$-axis.
+\end{prob}
+\begin{sol}
+    The two curves intersect at $x=-2,2$, and we get 
+    \begin{equation*}
+        V=\int_{-2}^2\pi(6-x^2)^2-\pi 2^2dx=\frac{384\pi}{5}
+    \end{equation*}
+\end{sol}
+
+\begin{prob}
+    Using the washer method, find the volume of the solid obtained by rotating the region bounded by the given curves.
+    \begin{equation*}
+        y=x^3, y=0, x=1
+    \end{equation*}
+    about $x=2$.
+\end{prob}
+\begin{sol}
+    The point of intersection is $(1,1)$, and we are integrating wrt $y$
+    \begin{equation*}
+        \int_0^1 \pi(2-y^{1/3})^2-\pi dy=\frac{3\pi}{5}
+    \end{equation*}
+\end{sol}
+
+
+\section{Volume-shell method}
+
+
+\begin{prob}
+    Using the shells method, find the volume of the solid obtained by rotating the region bounded by the given curves.
+    \begin{equation*}
+        y=x^3, y=0, x=1
+    \end{equation*}
+    about $x=2$.
+\end{prob}
+\begin{sol}
+    \begin{equation*}
+        \int_0^1 2\pi (2-x)x^3dx=\frac{3\pi}{5}
+    \end{equation*}
+\end{sol}
+
+\begin{prob}
+    Using the shells method, find the volume of the solid obtained by rotating the region bounded by the given curves.
+    \begin{equation*}
+        x=2y^2, y\geq 0, x=2
+    \end{equation*}
+    about $y=2$.
+\end{prob}
+\begin{sol}
+    \begin{equation*}
+        \int_0^12\pi(2-y)(2-2y^2)dy=\frac{13\pi}{3}
+    \end{equation*}
+\end{sol}
+
+
+
+
+
+
+\section{U-sub}
+
+\begin{prob}
+    Evalute the following indefinite integral:
+    \begin{equation*}
+        \int\sin t\sqrt{1+\cos t}dt
+    \end{equation*}
+\end{prob}
+\begin{sol}
+    Let $u=1+\cos t, du=-\sin t dt$, then 
+    \begin{equation*}
+        \int\sin t\sqrt{1+\cos t}dt=-\int\sqrt{u}du=-\frac{2}{3}u^\frac{3}{2}+C=-\frac{2}{3}(1+\cos t)^\frac{3}{2}+C
+    \end{equation*}
+\end{sol}
+
+\begin{prob}
+    Evalute the following indefinite integral:
+    \begin{equation*}
+        \int x\sqrt{x+2}dx
+    \end{equation*}
+\end{prob}
+\begin{sol}
+    Let $u=x+2, du=dx$, then 
+    \begin{equation*}
+        \int x\sqrt{x+2}dx=\int (u-2)u^{1/2}du=\frac{2}{5}u^\frac{5}{2}-\frac{4}{3}u^\frac{3}{2}+C=\frac{2}{5}(x+2)^\frac{5}{2}-\frac{4}{3}(x+2)^\frac{3}{2}+C
+    \end{equation*}
+\end{sol}
+
+\begin{prob}
+    Evalute the following indefinite integral:
+    \begin{equation*}
+        \int\frac{\sec^2x}{\tan^2x}dx
+    \end{equation*}
+\end{prob}
+\begin{sol}
+    Let $u=\tan x$, then $du=\sec^2x dx$, thus 
+    \begin{equation*}
+        \int\frac{\sec^2x}{\tan^2x}dx=\int u^{-2}du=-\frac{1}{u}+C=-\frac{1}{\tan x}+C
+    \end{equation*}
+\end{sol}
+
+
+
+\section{IBP}
+
+\begin{prob}
+    Evaluate the following integral.
+    \begin{equation*}
+        \int x\tan^2xdx
+    \end{equation*}
+\end{prob}
+\begin{sol}
+    Let $u=x, dv=\tan^2x dx$, then $v=\tan x-x$.
+    \begin{equation*}
+        \int x\tan^2xdx=x(\tan x-x)-\int (\tan x-x)dx=x\tan x-\frac{x^2}{2}-\ln|\sec x|+C
+    \end{equation*}
+\end{sol}
+
+
+
+
+\begin{prob}
+    Evaluate the following integral.
+    \begin{equation*}
+    \int_0^\pi x\sin x\cos xdx
+    \end{equation*}
+\end{prob}
+\begin{sol}
+    Let $u=x, dv=\sin x\cos xdx=\frac{1}{2}\sin(2x)dx$, then 
+    \begin{equation*}
+        \int_0^\pi x\sin x\cos xdx=-\frac{1}{4}x\cos(2x)\bigg\vert_0^\pi+\frac{1}{4}\int_0^\pi\cos 2x dx=-\frac{\pi}{4}
+    \end{equation*}
+\end{sol}
+
+\begin{prob}
+    Evaluate the following integral.
+    \begin{equation*}
+        \int_0^{2\pi}t^2\sin 2tdt
+    \end{equation*}
+\end{prob}
+\begin{sol}
+    We need to do integration by parts twice. First let $u=t^2, dv=\sin 2tdt$, then 
+    \begin{align*}
+        \int_0^{2\pi}t^2\sin 2tdt&=-\frac{t^2}{2}\cos(2t)\bigg\vert_0^{2\pi}+\int_0^{2\pi}\cos(2t)tdt\\
+        &=-2\pi^2+t\frac{\sin(2t)}{2}\bigg\vert_0^{2\pi}-\int_0^{2\pi}\frac{\sin 2t}{2}dt\\
+        &=-2\pi^2
+    \end{align*}
+\end{sol}
+
+
+\section{Trig integrals}
+
+
+
+\begin{prob}
+    Evaluate the following integral.
+    \begin{equation*}
+        \int\tan^2xdx
+    \end{equation*}
+\end{prob}
 \begin{sol}
     \begin{equation*}
         \int\tan^2xdx=\int\sec^2x-1dx=\tan x-x+C
@@ -487,7 +1542,7 @@ use the corresponding identity:
 \begin{sol}
     \begin{align*}
         \int\tan^5xdx&=\int\tan^3x(\sec^2x-1)dx\\
-        &=\int\tan^3x\sec^3xdx-\int\tan x(\sec^2x-1) dx\\
+        &=\int\tan^3x\sec^2xdx-\int\tan x(\sec^2x-1) dx\\
         &=\frac{1}{4}\tan^4x-\frac{1}{2}\tan^2x+\int\tan xdx\\
         &=\frac{1}{4}\tan^4x-\frac{1}{2}\tan^2x+\ln|\sec x|+C
     \end{align*}
@@ -620,7 +1675,6 @@ Thus,
 \]
 \end{sol}
 
-\chapter{Techniques for convergence}
 
 \section{Sequences}
 \begin{prob}
@@ -663,38 +1717,6 @@ Thus,
 
 
 \section{Comparison test}
-\begin{prop}
-    If a series $\sum_{n=1}^\infty a_n$ converges, then $a_n\to 0$ as $n\to\infty$.
-\end{prop}
-
-
-\begin{prop}
-    Suppose that $\sum a_n$ and $\sum b_n$ are series
-with positive terms.
-
-\begin{enumerate}
-    \item[(i)] If $\sum b_n$ is convergent and
-    $a_n \leq b_n$ for all $n$, then
-    $\sum a_n$ is also convergent.
-
-    \item[(ii)] If $\sum b_n$ is divergent and
-    $a_n \geq b_n$ for all $n$, then
-    $\sum a_n$ is also divergent.
-\end{enumerate}
-\end{prop}
-
-
-\begin{prop}
-    Suppose that $\sum a_n$ and $\sum b_n$ are series
-with positive terms. If
-\[
-\lim_{n\to\infty}\frac{a_n}{b_n}=c,
-\]
-where $c$ is a finite number and $c>0$,
-then either both series converge or both diverge.
-\end{prop}
-
-
 
 \begin{prob}
     Use the comparison test to determine whether the following series converges.
@@ -764,26 +1786,6 @@ must converge as well.
 
 
 \section{Root test}
-\begin{prop}[Root test]
-    \begin{enumerate}
-        \item[(i)] If
-        $\displaystyle \lim_{n\to\infty} \sqrt[n]{|a_n|} = L < 1$,
-        then the series $\displaystyle \sum_{n=1}^{\infty} a_n$
-        is absolutely convergent (and therefore convergent).
-    
-        \item[(ii)] If
-        $\displaystyle \lim_{n\to\infty} \sqrt[n]{|a_n|} = L > 1$
-        or
-        $\displaystyle \lim_{n\to\infty} \sqrt[n]{|a_n|} = \infty$,
-        then the series $\displaystyle \sum_{n=1}^{\infty} a_n$
-        is divergent.
-    
-        \item[(iii)] If
-        $\displaystyle \lim_{n\to\infty} \sqrt[n]{|a_n|} = 1$,
-        the Root Test is inconclusive.
-    \end{enumerate}
-\end{prop}
-
 
 \begin{prob}
     Determine whether the following series converges.
@@ -836,32 +1838,6 @@ must converge as well.
 
 \section{Ratio test}
 
-\begin{prop}[Ratio test]
-    \begin{enumerate}
-        \item[(i)] If
-        $\displaystyle \lim_{n\to\infty}
-        \left|\frac{a_{n+1}}{a_n}\right| = L < 1$,
-        then the series $\displaystyle \sum_{n=1}^{\infty} a_n$
-        is absolutely convergent (and therefore convergent).
-    
-        \item[(ii)] If
-        $\displaystyle \lim_{n\to\infty}
-        \left|\frac{a_{n+1}}{a_n}\right| = L > 1$
-        or
-        $\displaystyle \lim_{n\to\infty}
-        \left|\frac{a_{n+1}}{a_n}\right| = \infty$,
-        then the series $\displaystyle \sum_{n=1}^{\infty} a_n$
-        is divergent.
-    
-        \item[(iii)] If
-        $\displaystyle \lim_{n\to\infty}
-        \left|\frac{a_{n+1}}{a_n}\right| = 1$,
-        the Ratio Test is inconclusive; that is, no conclusion
-        can be drawn about the convergence or divergence of
-        $\sum a_n$.
-    \end{enumerate}
-\end{prop}
-
 
 
 
@@ -904,29 +1880,6 @@ must converge as well.
 \section{Integral test}
 
 
-\begin{prop}[the integral test]
-    Suppose $f$ is a continuous, positive, decreasing function on
-$[1,\infty)$ and let $a_n=f(n)$. Then the series
-$\sum_{n=1}^{\infty} a_n$ is convergent if and only if the
-improper integral $\int_1^{\infty} f(x)\,dx$ is convergent.
-In other words:
-
-\begin{enumerate}
-    \item[(i)] If $\displaystyle \int_1^{\infty} f(x)\,dx$
-    is convergent, then $\displaystyle \sum_{n=1}^{\infty} a_n$
-    is convergent.
-
-    \item[(ii)] If $\displaystyle \int_1^{\infty} f(x)\,dx$
-    is divergent, then $\displaystyle \sum_{n=1}^{\infty} a_n$
-    is divergent.
-\end{enumerate}
-\end{prop}
-
-
-\begin{prop}[$p$-series]
-    The $p$-series $\displaystyle \sum_{n=1}^{\infty} \frac{1}{n^p}$
-is convergent if $p>1$ and divergent if $p\leq 1$.
-\end{prop}
 
 \begin{prob}
     Use integral test to determine whether the following series converges.
@@ -963,23 +1916,7 @@ is convergent if $p>1$ and divergent if $p\leq 1$.
 
 
 \section{Alternating series test}
-\begin{prop}
-If the alternating series
-\[
-\sum_{n=1}^{\infty}(-1)^{n-1}b_n
-= b_1-b_2+b_3-b_4+b_5-b_6+\cdots,
-\qquad b_n>0
-\]
-satisfies
-\[
-\begin{aligned}
-\text{(i)}\quad & b_{n+1}\leq b_n
-&& \text{for all } n,\\[6pt]
-\text{(ii)}\quad & \lim_{n\to\infty}b_n=0,
-\end{aligned}
-\]
-then the series is convergent.
-\end{prop}
+
 
 
 \begin{prob}
@@ -1029,20 +1966,10 @@ then the series is convergent.
     which tends to $0$ and is decreasing. Hence the series converges by alternating series test.
 \end{sol}
 
-\chapter{Taylor series}
+
 
 \section{Representation of functions as power series}
 
-\begin{prop}
-    If the power series $\sum_nc_n(x-a)^n$ has radius of convergence $R>0$, then the function $f$ defined by
-    \[f(x)=c_0+c_1(x-a)+c_2(x-a)^2+\cdots=\sum_{n=0}^\infty c_n(x-a)^n\]
-    is differentiable (and therefore continuous) on the interval $(a-R,a+R)$, and
-    \begin{enumerate}
-        \item $\displaystyle f'(x)=c_1+2c_2(x-a)+3c_3(x-a)^2+\cdots=\sum_{n=1}^\infty nc_n(x-a)^{n-1}$,
-        \item $\displaystyle\int f(x)\,dx=C+c_0(x-a)+c_1\frac{(x-a)^2}2+c_2\frac{(x-a)^3}3+\cdots=C+\sum_{n=0}^\infty c_n\frac{(x-a)^{n+1}}{n+1}$.
-    \end{enumerate}
-    The radii of convergence of the above power series are both $R$.
-\end{prop}
 
 \begin{prob}
     Find a power series representation for $f(x)=\arctan x$.
@@ -1069,7 +1996,7 @@ then the series is convergent.
         \item Taking the derivative termwise, we see that the derivative of
         \[f(x)=1+x+\frac12x^2+\frac1{3!}x^3+\frac1{4!}x^4+\cdots\]
         is
-        \[f'(x)=0+1+\frac22x+\frac{3}{3!}x^2+\frac{4}{4!}x^4+\cdots.\]
+        \[f'(x)=0+1+\frac22x+\frac{3}{3!}x^2+\frac{4}{4!}x^3+\cdots.\]
         Shifting all terms to the left by one verifies that $f'(x)=f(x)$.
         
         \item The main claim that $g(x)=e^{-x}f(x)$ is a constant function. The claim completes the proof because $g(0)=e^0f(0)=1$, so $f(x)=e^x$ follows.
@@ -1090,35 +2017,12 @@ then the series is convergent.
     \[\frac1{(1-x)^2}=\sum_{n=1}^\infty nx^{n-1}.\]
     Plugging in $x=1/2$ gives
     \[\frac1{(1-1/2)^2}=\sum_{n=1}^\infty\frac n{2^{n-1}}.\]
-    Doubling gives
+    Divding by $2$ gives
     \[\sum_{n=1}^\infty\frac n{2^n}=\frac12\cdot\frac1{(1-1/2)^2}=2.\]
 \end{sol}
 
 \section{Taylor Series}
 
-\begin{prop}
-    If $f$ has a power series expansion at $a$ as
-    \[f(x)=\sum_{n=0}^\infty c_n(x_a)^n,\]
-    then its coefficients are given by the formula
-    \[c_n=\frac{f^{(n)}(a)}{n!}.\]
-\end{prop}
-\begin{defn}
-    For an infinitely differentiable function $f$, its \textit{Taylor series} at $x=a$ is
-    \[\sum_{n=0}^\infty\frac{f^(n)(a)}{n!}(x-a)^n.\]
-    Then the \textit{$n$th degree Taylor polynomial} of $f$ is
-    \[T_n(x)=\sum_{i=0}^n\frac{f^{(i)}(a)}{i!}(x-a)^i.\]
-    The \textit{remainder} is $R_n(x)=f(x)-T_n(x)$.
-\end{defn}
-\begin{prop}
-    If $f(x)=T_n(x)+R_n(x)$, where $T_n$ is the $n$th degree Taylor polynomial of $f$ at $a$, and
-    \[\lim_{n\to\infty}R_n(x)=0\]
-    for $\left|x-a\right|<R$, then $f$ is equal to the sum of its Taylor series on the interval $\left|x-a\right|<R$.
-\end{prop}
-\begin{prop}[Taylor's inequality]
-    If $\left|f^{(n+1)}(x)\right|\le M$ for $\left|x-a\right|\le d$, then the remainder $R_n(x)$ of the Taylor series satisfies the inequality
-    \[\left|R_n(x)\right|\le\frac M{(n+1)!}\left|x-a\right|^{n+1}\]
-    for $\left|x-a\right|\le d$.
-\end{prop}
 
 \begin{prob}
     Show that the Taylor series of $\sin x$ at $x=0$ converges to $x=0$.
@@ -1141,7 +2045,7 @@ then the series is convergent.
     we see
     \[\cos x^2=\sum_{n=0}^\infty(-1)^n\frac{x^{4n}}{(2n)!}.\]
     The coefficient of $x^{4}$ is $-1/2$, so
-    \[\frac {d^{4}}{dx^{16}}\cos x^2\bigg|_{x=0}\cdot\frac{x^{4}}{4!}=-\frac{x^4}2.\]
+    \[\frac {d^{4}}{dx^{4}}\cos x^2\bigg|_{x=0}\cdot\frac{x^{4}}{4!}=-\frac{x^4}2.\]
     Rearranging, the answer is $-12$.
 \end{sol}
 
@@ -1152,10 +2056,9 @@ then the series is convergent.
 \begin{sol}
     The given series is the value of
     \[e^x=\sum_{n=0}^\infty\frac{x^n}{n!}\]
-    at $x=-\ln2$. Thus, the answer is $e^{-\ln2}=-1/2$.
+    at $x=-\ln2$. Thus, the answer is $e^{-\ln2}=1/2$.
 \end{sol}
 
-\chapter{Ordinary Differential Equations}
 
 \section{Separable Equations}
 
@@ -1190,18 +2093,6 @@ then the series is convergent.
 \section{Integrating factor}
 
 
-
-\begin{prop}[integrating factor]
-    If you can write an ODE in the form 
-    \begin{equation*}
-        \frac{dy}{dx}+P(x)y=Q(x)
-    \end{equation*}
-    then 
-    \begin{equation*}
-        \mu(x)=e^{\int P(x)dx}
-    \end{equation*}
-    is called the \textbf{integrating factor}.
-\end{prop}
 
 
 \begin{prob}
@@ -1244,49 +2135,12 @@ then the series is convergent.
     \end{equation*}
     Integrating, we get 
     \begin{equation*}
-        y=e^{-x^2}\left(C+\int_0^ae^{x^2}dt\right)
+        y=e^{-x^2}\left(C+\int_a^xe^{t^2}dt\right)
     \end{equation*}
     for some constant $a,C$.
 \end{sol}
 
 
-
-
-
-
-\chapter{Useful identities}
-\begin{enumerate}
-    \item \begin{equation*}
-        \frac{d}{dx}\sec x=\tan x \sec x
-    \end{equation*}
-    \item
-\begin{equation*}
-    \int\tan x dx=\ln|\sec x|+C
-\end{equation*}
-(One can prove this using $u$-sub.)
-\item \begin{equation*}
-    \int\sec x dx=\ln|\sec x+\tan x|+C
-\end{equation*}
-\item 
-\begin{equation*}
-    \tan^2+1=\sec^2
-\end{equation*}
-\end{enumerate}
-
-
-
-
-\chapter{Solutions}
-\section{1}
-
-\section{2}
-
-
-\section{3}
-
-\section{4}
-
-\section{5}
 
 
 
